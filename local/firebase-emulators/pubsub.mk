@@ -16,7 +16,7 @@ $(LOCAL_FIREBASE_EMULATORS_PUBSUB_TOPICS:%=local-%-firebase-emulators-pubsub-top
 	@curl -X PUT http://$(LOCAL_FIREBASE_PUBSUB_EMULATOR_HOST)/v1/projects/$(GOOGLE_CLOUD_PROJECT_ID)/topics/$(@:local-%-firebase-emulators-pubsub-topic=%)|echo
 .PHONY: $(LOCAL_FIREBASE_EMULATORS_PUBSUB_TOPICS:%=local-%-firebase-emulators-pubsub-topic)
 
-local-firebase-emulators-pubsub-subscriptions: $(LOCAL_FIREBASE_PUBSUB_SUBSCRIPTIONS:%=local-firebase-emulators-pubsub-subscriptions-create-%)
+local-firebase-emulators-pubsub-subscriptions: $(LOCAL_FIREBASE_EMULATORS_PUBSUB_TOPICS:%=local-firebase-emulators-pubsub-subscriptions-create-%)
 .PHONY: local-firebase-emulators-pubsub-subscriptions
 
 local-firebase-emulators-pubsub-wait:
