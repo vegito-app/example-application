@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.42.3](https://github.com/vegito-app/local/compare/v1.42.2...v1.42.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **application-pipeline:** corriger les dépendances du job de création des notes de version ([c19bf68](https://github.com/vegito-app/local/commit/c19bf681bed2762fbb63108ea1c3506d72b24985))
+
 ### [1.42.2](https://github.com/vegito-app/local/compare/v1.42.1...v1.42.2) (2026-11-30)
 
 
