@@ -32,7 +32,7 @@ WORKDIR ${HOME}
 
 USER ${non_root_user}
 
-ENV HOME=/home/${non_root_user}
+ENV HOME=/home/debian
 WORKDIR ${HOME}
 
 COPY container-install.sh /usr/local/bin/trivy-container-install.sh

@@ -1,4 +1,4 @@
-GO_VERSION ?= 1.27.3
+GO_VERSION ?= 1.27.4
 
 UNAME_M := $(shell uname -m)
 ifeq ($(UNAME_M), x86_64)

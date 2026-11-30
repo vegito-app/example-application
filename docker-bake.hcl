@@ -331,7 +331,7 @@ target "local-project-builder-version-ci" {
 target "local-project-builder-latest-ci" {
   inherits = ["local-project-builder-base"]
   tags = [
-    LOCAL_BUILDER_IMAGE_LATEST
+    LOCAL_BUILDER_IMAGE_VERSION
   ]
   cache-from = concat(
     USE_REGISTRY_CACHE ? [

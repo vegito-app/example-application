@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.42.2](https://github.com/vegito-app/local/compare/v1.42.1...v1.42.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **docker-bake:** remplacer LOCAL_BUILDER_IMAGE_LATEST par LOCAL_BUILDER_IMAGE_VERSION dans les tags du builder local ([13745ff](https://github.com/vegito-app/local/commit/13745ff2dced7b85e7e421d3f49558d95aa8d5e8))
+* **docker:** corriger le chemin d'accès au cache pip et à la variable HOME pour les utilisateurs non root ([23da233](https://github.com/vegito-app/local/commit/23da23320109bb0bc1c3ed36cb2c2a5cf0d659f0))
+* **go.mk:** mettre à jour la version de Go de 1.27.3 à 1.27.4 ([2e52106](https://github.com/vegito-app/local/commit/2e52106a5c0b4f84cd182ef09a961e07ea3c9d1c))
+* **pubsub.mk:** corriger la dépendance des souscriptions aux sujets dans l'initialisation de l'émulateur Pub/Sub ([aced0cd](https://github.com/vegito-app/local/commit/aced0cd3eaa961f3b36bcbcf6c53cddf99bf067d))
+
 ### [1.42.1](https://github.com/vegito-app/local/compare/v1.42.0...v1.42.1) (2026-11-29)
 
 
