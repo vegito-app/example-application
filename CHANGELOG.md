@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.42.4](https://github.com/vegito-app/local/compare/v1.42.3...v1.42.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **docker-compose:** désactiver la commande d'exécution du conteneur de développement ([df8de1e](https://github.com/vegito-app/local/commit/df8de1e8dbfad93669136fdcdc4baec7114910c5))
+* **makefile:** rétablir la variable VEGITO_DOCKER_BUILDX_BAKE dans docker.mk ([4032631](https://github.com/vegito-app/local/commit/4032631711bfc09808bd34dfded02733dda34f50))
+
 ### [1.42.3](https://github.com/vegito-app/local/compare/v1.42.2...v1.42.3) (2026-11-30)
 
 

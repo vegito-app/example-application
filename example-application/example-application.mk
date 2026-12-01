@@ -106,7 +106,7 @@ $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-con
 	@echo "Using builder image: $(LOCAL_BUILDER_IMAGE_VERSION)"
 	@LOCAL_BUILDER_IMAGE=$(LOCAL_BUILDER_IMAGE_VERSION) \
 	  LOCAL_ANDROID_GPU_MODE=swiftshader_indirect \
-	  $(LOCAL_DEV_CONTAINER_RUN_CI) \
+	  $(LOCAL_DEV_CONTAINER_RUN) \
 	    make $(@:%-ci=%) \
 	      VERSION=$(VERSION)
 .PHONY: $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-container-up-ci)
@@ -187,7 +187,7 @@ $(LOCAL_CONTAINERS_GROUP_OPERATIONS_CI:%=example-application-containers-%-ci): l
 	@echo "Using builder image: $(LOCAL_BUILDER_IMAGE_VERSION)"
 	@LOCAL_BUILDER_IMAGE=$(LOCAL_BUILDER_IMAGE_VERSION) \
 	  LOCAL_ANDROID_GPU_MODE=swiftshader_indirect \
-	  $(LOCAL_DEV_CONTAINER_RUN_CI) \
+	  $(LOCAL_DEV_CONTAINER_RUN) \
 	    make example-application-containers-$(@:example-application-containers-%-ci=%) \
 	      VERSION=$(VERSION)
 .PHONY: $(LOCAL_CONTAINERS_GROUP_OPERATIONS_CI:%=example-application-containers-%-ci)

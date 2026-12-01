@@ -15,6 +15,9 @@ services:
       VEGITO_DOCKER_PUBLIC_REPOSITORY: ${VEGITO_DOCKER_PUBLIC_REPOSITORY:-docker.io/vegitoapp}
       VEGITO_DOCKERHUB_PAT:
       VEGITO_DOCKERHUB_USERNAME: 
+      # Empty LOCAL_DEV_CONTAINER_RUN to disable the dev container run command as we already
+      # have a shell open in the container.
+      LOCAL_DEV_CONTAINER_RUN: "" 
     volumes:
       - ${PWD}:${PWD}:cached
       - /var/run/docker.sock:/var/run/docker.sock
