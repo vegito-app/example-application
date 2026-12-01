@@ -39,8 +39,6 @@ LOCAL_DOCKER_BUILDX_BAKE ?= \
   -f $(VEGITO_EXAMPLE_APPLICATION_DIR)/docker-bake.hcl \
   $(EXAMPLE_APPLICATION_DOCKER_BUILDX_BAKE_IMAGES:%=-f $(VEGITO_EXAMPLE_APPLICATION_DIR)/%/docker-bake.hcl)
 
-VEGITO_DOCKER_BUILDX_BAKE = $(LOCAL_DOCKER_BUILDX_BAKE)
-
 LOCAL_DOCKER_COMPOSE ?= docker compose \
   -f $(CURDIR)/docker-compose.yml \
   -f $(VEGITO_EXAMPLE_APPLICATION_DIR)/docker-compose.yml \
@@ -66,8 +64,6 @@ LOCAL_DOCKER_BUILDX_BUILD_GROUPS ?= \
   services \
   applications
 GCLOUD ?= $(LOCAL_DOCKER_COMPOSE) run -it --rm --entrypoint=gcloud dev --project=$(GOOGLE_CLOUD_PROJECT_ID)
-
-VEGITO_DOCKER_BUILDX_BAKE ?= $(LOCAL_DOCKER_BUILDX_BAKE)
 
 export VEGITO_EXAMPLE_APPLICATION_DIR ?= $(LOCAL_DIR)/example-application
 

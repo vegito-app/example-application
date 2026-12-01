@@ -4,6 +4,7 @@ export LOCAL_STRIPE_IMAGE_VERSION ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):str
 export LOCAL_STRIPE_IMAGE_LATEST ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):stripe-latest
 
 local-stripe-container-up: local-stripe-container-rm
+	@echo "Starting Stripe test server container..."
 	@${LOCAL_STRIPE_DIR}/container-up.sh
 	@$(LOCAL_DOCKER_COMPOSE) logs stripe
 	@echo

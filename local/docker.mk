@@ -42,6 +42,8 @@ VEGITO_DOCKER_BUILDX_BAKE_TARGETS_BUILD_GROUPS ?= \
 vegito-docker-images: $(VEGITO_DOCKER_BUILDX_BAKE_TARGETS_BUILD_GROUPS:%=%-docker-images)
 .PHONY: vegito-docker-images
 
+VEGITO_DOCKER_BUILDX_BAKE ?= $(LOCAL_DOCKER_BUILDX_BAKE)
+
 $(VEGITO_DOCKER_BUILDX_BAKE_TARGETS_BUILD_GROUPS:%=%-docker-images): vegito-docker-buildx-setup
 	@$(VEGITO_DOCKER_BUILDX_BAKE) --print $(@:%-docker-images=%)
 	@$(VEGITO_DOCKER_BUILDX_BAKE) --load $(@:%-docker-images=%)
@@ -131,7 +133,6 @@ vegito-docker-build-tags-list-ci-md:
 	  echo "#### Group: '$$group'" ; \
 	 $(MAKE) $$group-docker-group-tags-list-ci \
 	 | grep -vE 'latest$$' \
-	 | grep -v 'make\[1\]\:' \
 	 | sed 's/^/- /' || echo "_no tags for group '$$group'_" ; \
 	  echo "" ; \
 	done
