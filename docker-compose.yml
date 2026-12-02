@@ -25,7 +25,7 @@ services:
   example-application-mobile:
     cap_add:
       - SYS_ADMIN
-    image: ${VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGE_VERSION:-${VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE:-example-application:mobile}-${VERSION:-latest}}
+    image: ${VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGE:-${VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE:-example-application:mobile}-${VERSION:-latest}}
     env_file:
       - .env
     environment:
@@ -39,9 +39,6 @@ services:
     working_dir: ${PWD}/mobile
     group_add:
       - render
-      - ${KVM_GID}
-    devices:
-      - /dev/kvm
     networks:
       dev:
         aliases:
