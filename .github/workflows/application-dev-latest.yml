@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Build and Push Images
-    uses: vegito-app/local/.github/workflows/build-images.yml@main
+    uses: vegito-app/local/.github/workflows/build-images.yml@1.42.6
     strategy:
       matrix:
         environment: [dev]
@@ -18,34 +18,35 @@ jobs:
       version: dev-latest
       environment: ${{ matrix.environment }}
       android_release_keystore_path: mobile/android/release-key.keystore
-      android_release_keystore_base64_path: mobile/android/release-key.keystore.base64
-      android_release_keystore_store_pass_base64_path: mobile/android/release-key.keystore.storepass.base64
       env_bucket_map: |
         dev: vegito-app-dev-github-actions-ci-artifacts
     secrets: inherit
 
+
   upload-android-artifacts:
     needs:
-      - checkout
-    name: Build and Push Images
-    uses: ./.github/workflows/upload-android-artifacts.yml
+      - build
+    name: Upload Android artifacts
+    uses: vegito-app/local/.github/workflows/upload-android-artifacts.yml@v1.42.6
     strategy:
       matrix:
         environment: [dev]
     with:
-      version: dev-latest
+      env_bucket_map: ${{ inputs.env_bucket_map }}
       environment: dev
+      version: ${{ needs.version-changelog.outputs.version }}
     secrets: inherit
 
   test:
     needs:
       - build
     name: Run Tests
-    uses: vegito-app/local/.github/workflows/functional-tests.yml@main
+    uses: vegito-app/local/.github/workflows/functional-tests.yml@v1.42.6
     strategy:
       matrix:
         environment: [dev]
     with:
+      has_mobile: true
       version: dev-latest
       environment: ${{ matrix.environment }}
       functional-tests-output-dir: tests/output

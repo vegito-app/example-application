@@ -7,11 +7,6 @@ on:
         required: true
         type: string
 
-      project_docker_repository:
-        required: false
-        type: string
-        default: docker-repository-public
-
       functional_tests_dir:
         required: false
         type: string
@@ -45,11 +40,6 @@ on:
           dev: vegito-app-dev-github-actions-ci-artifacts-private
           staging: vegito-app-staging-github-actions-ci-artifacts-private
           prod: vegito-app-prod-github-actions-ci-artifacts-private
-
-      docker_public_repository:
-        required: false
-        type: string
-        default: ${{ vars.VEGITO_DOCKER_PUBLIC_REPOSITORY }}
 
       environment:
         required: false
