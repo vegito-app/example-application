@@ -4,7 +4,7 @@ export VEGITO_EXAMPLE_APPLICATION_PUBLIC_DOCKER_IMAGES_BASE_NAME ?= $(VEGITO_DOC
 
 export VEGITO_EXAMPLE_APPLICATION_BUILDER_IMAGES_BASE ?= $(VEGITO_EXAMPLE_APPLICATION_PUBLIC_DOCKER_IMAGES_BASE_NAME):builder
 export VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGES_BASE ?= $(VEGITO_EXAMPLE_APPLICATION_PUBLIC_DOCKER_IMAGES_BASE_NAME):backend
-export VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE ?= $(VEGITO_EXAMPLE_APPLICATION_PUBLIC_DOCKER_IMAGES_BASE_NAME):mobile
+export VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE  ?= $(VEGITO_EXAMPLE_APPLICATION_PUBLIC_DOCKER_IMAGES_BASE_NAME):mobile
 
 -include $(VEGITO_EXAMPLE_APPLICATION_DIR)/frontend/frontend.mk
 -include $(VEGITO_EXAMPLE_APPLICATION_DIR)/backend/backend.mk
@@ -112,7 +112,7 @@ $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-con
 	@echo "Using builder image: $(LOCAL_BUILDER_IMAGE_VERSION)"
 	@LOCAL_BUILDER_IMAGE=$(LOCAL_BUILDER_IMAGE_VERSION) \
 	  LOCAL_ANDROID_GPU_MODE=swiftshader_indirect \
-	  $(LOCAL_DEV_CONTAINER_RUN_CI) \
+	  $(LOCAL_DEV_CONTAINER_RUN) \
 	    make $(@:%-ci=%) \
 	      VERSION=$(VERSION)
 .PHONY: $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-container-up-ci)
@@ -159,7 +159,7 @@ $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-con
 
 $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-image-pull):
 	@echo Pulling the container image for $(@:%-image-pull=%)
-	@$(LOCAL_DOCKER_COMPOSE) pull $(@:%-image-pull=%)
+	$(LOCAL_DOCKER_COMPOSE) pull $(@:%-image-pull=%)
 .PHONY: $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-image-pull)
 
 example-application-docker-compose-images-pull: $(VEGITO_EXAMPLE_APPLICATION_DOCKER_COMPOSE_SERVICES:%=example-application-%-image-pull)
@@ -193,7 +193,7 @@ $(LOCAL_CONTAINERS_GROUP_OPERATIONS_CI:%=example-application-containers-%-ci): l
 	@echo "Using builder image: $(LOCAL_BUILDER_IMAGE_VERSION)"
 	@LOCAL_BUILDER_IMAGE=$(LOCAL_BUILDER_IMAGE_VERSION) \
 	  LOCAL_ANDROID_GPU_MODE=swiftshader_indirect \
-	  $(LOCAL_DEV_CONTAINER_RUN_CI) \
+	  $(LOCAL_DEV_CONTAINER_RUN) \
 	    make example-application-containers-$(@:example-application-containers-%-ci=%) \
 	      VERSION=$(VERSION)
 .PHONY: $(LOCAL_CONTAINERS_GROUP_OPERATIONS_CI:%=example-application-containers-%-ci)

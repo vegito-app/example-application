@@ -21,10 +21,11 @@ git-subtree-local-push:
 .PHONY: git-subtree-local-push
 # ------------------------------------------
 # Version of the vegito-app/local development environment images to use:
-export LOCAL_VERSION ?= v1.42.6
+export LOCAL_VERSION ?= v1.42.4
 
 LOCAL_ROBOTFRAMEWORK_IMAGE_VERSION ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):robotframework-$(LOCAL_VERSION)
-LOCAL_TRIVY_IMAGE_VERSION ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):trivy-$(LOCAL_VERSION)
+LOCAL_TRIVY_IMAGE_VERSION          ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):trivy-$(LOCAL_VERSION)
+
 LOCAL_DIR ?= $(CURDIR)/local
 
 LOCAL_GO_MODULES ?= \
@@ -60,7 +61,7 @@ export LOCAL_DOCKER_COMPOSE ?= docker compose \
     -f $(LOCAL_DIR)/trivy/docker-compose.yml \
     -f $(CURDIR)/.docker-compose-services-override.yml \
     -f $(CURDIR)/.docker-compose-networks-override.yml \
-    -f $(CURDIR)/.docker-compose-gpu-override.yml
+    -f $(CURDIR)/.docker-compose-hardware-override.yml
 
 LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES = \
   studio
