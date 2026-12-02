@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.12.13](https://github.com/vegito-app/example-application/compare/v1.12.12...v1.12.13) (2026-12-02)
+
 ### [1.12.12](https://github.com/vegito-app/example-application/compare/v1.12.11...v1.12.12) (2026-11-30)
 
 ### [1.12.11](https://github.com/vegito-app/example-application/compare/v1.12.10...v1.12.11) (2026-11-30)
