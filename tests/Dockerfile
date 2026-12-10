@@ -1,8 +1,8 @@
 FROM robotframework
 
-RUN mkdir -p ${HOME}/tests/output ${HOME}/tests/robot ${HOME}/bin
+RUN mkdir -p /home/debian/tests/output /home/debian/tests/robot /home/debian/bin
 
-WORKDIR ${HOME}/tests
+WORKDIR /home/debian/tests
 
 COPY robot/ tests/robot
 

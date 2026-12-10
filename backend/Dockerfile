@@ -3,8 +3,8 @@ FROM gobuilder AS build
 ARG builder_home=/home/debian
 ENV HOME=${builder_home}
 
-RUN mkdir -p ${HOME}/src ${HOME}/src/local
-WORKDIR ${HOME}/src
+RUN mkdir -p /home/debian/src /home/debian/src/local
+WORKDIR /home/debian/src
 
 COPY --from=local local.mk local/
 
@@ -25,9 +25,13 @@ ARG uid=1000
 ARG gid=1000
 
 ARG TARGETPLATFORM
+ARG TARGETPLATFORM
+ARG debian_version=bookworm
 
-RUN --mount=type=cache,id=vegito-local-example-application-${TARGETPLATFORM}-go-mod,target=${builder_home}/go/pkg,sharing=locked,uid=${uid},gid=${gid} \
-    --mount=type=cache,id=vegito-local-example-application-${TARGETPLATFORM}-go-mod,target=${builder_home}/.cache/go-build,sharing=locked,uid=${uid},gid=${gid} \
+RUN ls -lha /home/debian && sleep 10
+
+RUN --mount=type=cache,id=vegito-example-application-${debian_version}-${TARGETPLATFORM}-go-pkg,target=${builder_home}/go/pkg,sharing=locked,uid=${uid},gid=${gid} \
+    --mount=type=cache,id=vegito-example-application-${debian_version}-${TARGETPLATFORM}-go-build,target=${builder_home}/.cache/go-build,sharing=locked,uid=${uid},gid=${gid} \
     make VEGITO_EXAMPLE_APPLICATION_DIR=. example-application-go-backend-mod-download
 
 COPY --from=approot example-application.mk .

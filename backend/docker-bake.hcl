@@ -66,14 +66,21 @@ group "vegito-example-application-backend-ci" {
   ]
 }
 
-target "vegito-example-application-backend-version-ci" {
+target "vegito-example-application-backend-base" {
   context = VEGITO_EXAMPLE_APPLICATION_BACKEND_DIR
+  args = {
+    debian_version = "trixie"
+  }
   contexts = {
     approot     = VEGITO_EXAMPLE_APPLICATION_DIR
     appfrontend = "${VEGITO_EXAMPLE_APPLICATION_DIR}/frontend"
     local       = LOCAL_DIR
     gobuilder   = "target:vegito-example-application-builder-version-ci"
   }
+}
+
+target "vegito-example-application-backend-version-ci" {
+  inherits = ["vegito-example-application-backend-base"]
   tags = [
     VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGE_VERSION,
   ]
@@ -100,13 +107,7 @@ target "vegito-example-application-backend-version-ci" {
 }
 
 target "vegito-example-application-backend-latest-ci" {
-  context = VEGITO_EXAMPLE_APPLICATION_BACKEND_DIR
-  contexts = {
-    approot     = VEGITO_EXAMPLE_APPLICATION_DIR
-    appfrontend = "${VEGITO_EXAMPLE_APPLICATION_DIR}/frontend"
-    local       = LOCAL_DIR
-    gobuilder   = "target:vegito-example-application-builder-latest-ci"
-  }
+  inherits = ["vegito-example-application-backend-base"]
   tags = [
     VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGE_LATEST,
   ]
@@ -139,13 +140,7 @@ target "vegito-example-application-backend-latest-ci" {
 }
 
 target "vegito-example-application-backend" {
-  context = VEGITO_EXAMPLE_APPLICATION_BACKEND_DIR
-  contexts = {
-    approot     = VEGITO_EXAMPLE_APPLICATION_DIR
-    appfrontend = "${VEGITO_EXAMPLE_APPLICATION_DIR}/frontend"
-    local       = LOCAL_DIR
-    gobuilder   = "target:vegito-example-application-builder"
-  }
+  inherits = ["vegito-example-application-backend-base"]
   tags = [
     VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGE_VERSION,
     VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGE_LATEST,
