@@ -94,43 +94,44 @@ EOF
 dockerComposeOverride=${WORKING_DIR:-${PWD}}/.docker-compose-services-override.yml
 [ -f $dockerComposeOverride ] || cat <<'EOF' > $dockerComposeOverride
 services:
-  dev:
-    command: |
-      bash -c '
-        if [ -f /usr/local/bin/desktop-x-start.sh ]; then
-            # echo "🖥️ X Desktop starting..."
-            /usr/local/bin/desktop-x-start.sh &
-            echo "🖥️ X Desktop started..."
-        else
-          echo "🖥️ X Desktop not started."
-        fi
-        make vegito-docker-sock
-        if [ "$${MAKE_TESTS_ON_START:-false}" = "true" ] ; then
-          make application-mobile-wait-for-boot
-          make functional-tests
-        fi
-        sleep infinity
-      '
-
+  example-application-backend:
+    env_file:
+    - .env
   example-application-mobile:
     working_dir: ${PWD}/example-application/mobile
+    env_file:
+      - .env
     environment:
       LOCAL_ANDROID_EMULATOR_DATA: ${PWD}/example-application/tests/mobile_images
+    volumes:
+      - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
 
   example-application-tests:
     working_dir: ${PWD}/example-application/tests
     environment:
       LOCAL_ROBOTFRAMEWORK_TESTS_DIR: ${PWD}/example-application/tests
+    volumes:
+      - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
 
   android-studio:
+    cap_add:
+      - SYS_NICE
+    tty: true
+    env_file:
+      - .env
     image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest
     environment:
-      LOCAL_ANDROID_EMULATOR_DATA: ${PWD}/example-application/tests/mobile_images
-      LOCAL_ANDROID_STUDIO_ON_START: ${LOCAL_ANDROID_STUDIO_ON_START:-false}
-      LOCAL_ANDROID_STUDIO_CONTAINER_INSTALL: ${LOCAL_ANDROID_STUDIO_CONTAINER_INSTALL:-false}
-      LOCAL_ANDROID_STUDIO_CONTAINER_CACHE: ${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${PWD}/.containers/android-studio}
+      LOCAL_WORKSPACE_DIR: ${LOCAL_WORKSPACE_DIR:-${PWD}}
+      LOCAL_ANDROID_CONTAINER_EXEC: ""
+      LOCAL_ANDROID_DEBUG_APK_PATH: mobile/build/app/outputs/flutter-apk/app-debug.apk
+      LOCAL_ANDROID_EMULATOR_AVD_ON_START: true
+      LOCAL_ANDROID_EMULATOR_DATA=${PWD}/.${PWD}/example-application/tests/mobile_images
+      LOCAL_ANDROID_STUDIO_CONTAINER_CACHE: ${PWD}/.containers/android-studio
+      # LOCAL_ANDROID_STUDIO_CONTAINER_INSTALL: false
+    volumes:
+      - ${LOCAL_WORKSPACE_DIR:-${PWD}}:${PWD}:cached
     working_dir: ${PWD}/example-application/mobile
-
+      
   clarinet-devnet:
     image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:clarinet-latest
     environment:
@@ -157,6 +158,7 @@ services:
       ./vault-init.sh
       sleep infinity
       '
+
   nestor:
     image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:nestor-latest
 EOF
@@ -186,7 +188,7 @@ services:
     networks:
       dev:
         aliases:
-          - example-application-backend
+          - application-backend
     ports:
       # HTTP
       - 8080
@@ -195,7 +197,7 @@ services:
     networks:
       dev:
         aliases:
-          - example-application-mobile
+          - application-mobile
     ports:
       # VNC
       - 5900
@@ -208,7 +210,7 @@ services:
     networks:
       dev:
         aliases:
-          - example-application-tests
+          - application-tests
 
   firebase-emulators:
     networks:

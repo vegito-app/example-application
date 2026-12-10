@@ -53,10 +53,6 @@ on:
         required: false
         type: string
         default: "latest"
-      docker_registry_mode:
-        required: false
-        type: string
-        default: "gcr"
 
 permissions:
   id-token: write
@@ -142,7 +138,7 @@ jobs:
           VEGITO_DOCKERHUB_PAT: ${{ secrets.VEGITO_DOCKERHUB_PAT }}
           VEGITO_DOCKERHUB_USERNAME: ${{ secrets.VEGITO_DOCKERHUB_USERNAME }}
           VEGITO_DOCKER_BUILDX_ARM_ENABLE_BUILDER: ${{ vars.VEGITO_DOCKER_BUILDX_ARM_ENABLE_BUILDER }}
-          VEGITO_DOCKER_REGISTRIES: ${{ inputs.docker_registry_mode }}
+          VEGITO_DOCKER_REGISTRIES: ${{ vars.VEGITO_DOCKER_REGISTRIES }}
           VEGITO_DOCKER_BUILDX_ARM_BUILDER_ENDPOINT: ${{ vars.VEGITO_DOCKER_BUILDX_ARM_BUILDER_ENDPOINT }}
         run: |
           make gcloud-config-set-project

@@ -12,11 +12,10 @@
     "dev"
   ],
   "containerEnv": {
+    "MAKE_DEV_ON_START": "true",
     "MAKE_TESTS_ON_START": "false",
     "FLUTTER_ROOT": "${localWorkspaceFolder}/.containers/android-studio/flutter",
     "DEV_GOOGLE_CLOUD_PROJECT_ID": "moov-dev-439608",
-    "LOCAL_ANDROID_STUDIO_CONTAINER_INSTALL": "true",
-    "LOCAL_ANDROID_STUDIO_CONTAINER_CACHE": "${localWorkspaceFolder}/.containers/android-studio",
     "LOCAL_ANDROID_STUDIO_ON_START": "true",
     "LOCAL_CLARINET_CONTAINER_INSTALL": "true",
     "LOCAL_CONTAINER_INSTALL": "true",

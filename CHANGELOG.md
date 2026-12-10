@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.42.5](https://github.com/vegito-app/local/compare/v1.42.4...v1.42.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **makefile:** simplifier la cible docker-tags-md-ci et ajouter local-release-docker-build-tags-list-ci-md ([574f5cf](https://github.com/vegito-app/local/commit/574f5cf76b4a98292c8f7bd762836e09930d05d4))
+
 ### [1.42.4](https://github.com/vegito-app/local/compare/v1.42.3...v1.42.4) (2026-12-01)
 
 

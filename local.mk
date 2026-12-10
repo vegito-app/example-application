@@ -233,6 +233,12 @@ $(LOCAL_CONTAINERS_OPERATIONS_CI:%=local-containers-%-ci): local-dev-container-i
 	      LOCAL_DOCKER_COMPOSE_SERVICES="$(LOCAL_DOCKER_COMPOSE_SERVICES_CI)" 
 .PHONY: $(LOCAL_CONTAINERS_OPERATIONS_CI:%=local-containers-%-ci)
 
+local-release-docker-build-tags-list-ci-md:
+	@$(MAKE) vegito-docker-build-tags-list-ci-md \
+	  VEGITO_DOCKER_BUILDX_BAKE_TARGETS_BUILD_GROUPS=local-release 2>/dev/null \
+	 | grep -v 'make\[' 
+.PHONY: local-release-docker-build-tags-list-ci-md
+
 -include $(LOCAL_DIR)/github-actions/github-actions.mk
 -include $(LOCAL_DIR)/vault-dev/vault-dev.mk
 -include $(LOCAL_DIR)/robotframework/robotframework.mk

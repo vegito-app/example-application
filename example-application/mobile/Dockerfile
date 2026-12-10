@@ -7,8 +7,8 @@ ARG uid=1000
 ARG gid=1000
 
 # 👤 Rename non root user
-RUN usermod -l ${non_root_user} ${USER} \
-    && groupmod -n ${non_root_user} ${USER} \
+RUN usermod -l ${non_root_user} ${NON_ROOT_USER} \
+    && groupmod -n ${non_root_user} ${NON_ROOT_USER} \
     && \
     echo "${non_root_user}:${non_root_user}" | chpasswd && \
     adduser ${non_root_user} sudo && \
@@ -17,15 +17,15 @@ RUN usermod -l ${non_root_user} ${USER} \
 
 USER ${non_root_user}
 
-ENV USER=${non_root_user}
+ENV NON_ROOT_USER=${non_root_user}
 
-RUN mkdir ${HOME}/src \
-    ${HOME}/src/mobile \
-    ${HOME}/src/mobile/android \
-    ${HOME}/src/local \
-    ${HOME}/src/local/android
+RUN mkdir /home/debian/src \
+    /home/debian/src/mobile \
+    /home/debian/src/mobile/android \
+    /home/debian/src/local \
+    /home/debian/src/local/android
 
-WORKDIR ${HOME}/src 
+WORKDIR /home/debian/src 
 
 COPY --from=local local.mk local/
 COPY --from=local android/android.mk local/android/
@@ -47,7 +47,7 @@ ARG keystore_alias_name
 
 RUN --mount=type=secret,id=keystore,dst=/tmp/release.keystore.base64 \
     --mount=type=secret,id=keystore_store_pass,dst=/tmp/release.keystore.storepass.base64 \
-    export VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_PATH=/${HOME}/android-release.keystore && \
+    export VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_PATH=//home/debian/android-release.keystore && \
     export VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_ALIAS_NAME=${keystore_alias_name} && \
     export VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_STORE_PASS_BASE64_PATH=${VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_PATH}.storepass.base64 && \
     sudo base64 --decode /tmp/release.keystore.base64 > ${VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_PATH} && \
@@ -74,12 +74,12 @@ FROM runner
 ARG version
 ARG environment
 
-COPY --from=build /${HOME}/src/mobile/build/app/outputs/flutter-apk/app-release.apk /build/output/app-release-${version}.apk
-COPY --from=build /${HOME}/src/mobile/build/app/outputs/bundle/release/app-release.aab /build/output/app-release-${version}.aab
+COPY --from=build //home/debian/src/mobile/build/app/outputs/flutter-apk/app-release.apk /build/output/app-release-${version}.apk
+COPY --from=build //home/debian/src/mobile/build/app/outputs/bundle/release/app-release.aab /build/output/app-release-${version}.aab
 
-COPY --from=build /${HOME}/android-release.keystore.sha1  /build/output/app-release-${version}-key.keystore.sha1
+COPY --from=build //home/debian/android-release.keystore.sha1  /build/output/app-release-${version}-key.keystore.sha1
 
-COPY --from=build /${HOME}/src/mobile/build/app/outputs/flutter-apk/app-debug.apk /build/output/app-debug-${version}.apk
+COPY --from=build //home/debian/src/mobile/build/app/outputs/flutter-apk/app-debug.apk /build/output/app-debug-${version}.apk
 
 ARG android_package_name
 

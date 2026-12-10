@@ -172,12 +172,18 @@ variable "VEGITO_EXAMPLE_APPLICATION_BUILDER_BASE_CONTEXT" {
   default = "docker-image://${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:trixie-debian-project-golang-docker-${VEGITO_DOCKER_PUBLIC_IMAGES_VERSION}"
 }
 
-target "vegito-example-application-builder" {
+target "vegito-example-application-builder-base" {
   contexts = {
     builder = VEGITO_EXAMPLE_APPLICATION_BUILDER_BASE_CONTEXT
   }
+  args = {
+    debian_version = "trixie"
+  }
   context    = VEGITO_EXAMPLE_APPLICATION_DIR
-  dockerfile = "Dockerfile"
+}
+
+target "vegito-example-application-builder" {
+  inherits = ["vegito-example-application-builder-base"]
   tags = [
     EXAMPLE_APPLICATION_BUILDER_IMAGE_LATEST,
     EXAMPLE_APPLICATION_BUILDER_IMAGE_VERSION,
@@ -202,11 +208,7 @@ group "vegito-example-application-builder-ci" {
 }
 
 target "vegito-example-application-builder-version-ci" {
-  dockerfile = "Dockerfile"
-  context    = VEGITO_EXAMPLE_APPLICATION_DIR
-  contexts = {
-    builder = VEGITO_EXAMPLE_APPLICATION_BUILDER_BASE_CONTEXT
-  }
+  inherits = ["vegito-example-application-builder-base"]
   tags = [
     EXAMPLE_APPLICATION_BUILDER_IMAGE_VERSION,
   ]
@@ -228,11 +230,7 @@ target "vegito-example-application-builder-version-ci" {
 }
 
 target "vegito-example-application-builder-latest-ci" {
-  dockerfile = "Dockerfile"
-  context    = VEGITO_EXAMPLE_APPLICATION_DIR
-  contexts = {
-    builder = VEGITO_EXAMPLE_APPLICATION_BUILDER_BASE_CONTEXT
-  }
+  inherits = ["vegito-example-application-builder-base"]
   tags = [
     EXAMPLE_APPLICATION_BUILDER_IMAGE_LATEST
   ]

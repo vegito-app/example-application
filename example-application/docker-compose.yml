@@ -4,10 +4,7 @@ services:
       context: ${PWD}
       dockerfile: backend/Dockerfile
     image: ${VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGE_VERSION:-${VEGITO_EXAMPLE_APPLICATION_BACKEND_IMAGES_BASE:-${VEGITO_EXAMPLE_APPLICATION_PUBLIC_IMAGES_BASE:-docker.io/vegitoapp/example-application:backend}}-${VERSION:-latest}}
-    env_file:
-      - .env
     environment:
-      LOCAL_WORKSPACE: ${PWD}
       GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-${PWD}/infra/google-cloud-credentials.json}
       FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-${GOOGLE_CLOUD_PROJECT_ID}}
       GCLOUD_PROJECT_ID: ${GCLOUD_PROJECT_ID:-${GOOGLE_CLOUD_PROJECT_ID}}
@@ -15,40 +12,13 @@ services:
       UI_CONFIG_GOOGLEMAPS_SECRET_ID: ${UI_CONFIG_GOOGLEMAPS_SECRET_ID:-projects/${GOOGLE_CLOUD_PROJECT_ID}/secrets/google-maps-api-key/versions/1}
       VAULT_ADDR: http://vault-dev:8200
       VAULT_TOKEN: root
-    volumes:
-      - ${PWD}:${PWD}:cached
-    networks:
-      dev:
-        aliases:
-          - application-backend
 
   example-application-mobile:
-    cap_add:
-      - SYS_ADMIN
     image: ${VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGE:-${VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE:-example-application:mobile}-${VERSION:-latest}}
-    env_file:
-      - .env
     environment:
-      # LOCAL_ANDROID_EMULATOR_AVD_HEADLESS_ARGS: ${LOCAL_ANDROID_EMULATOR_AVD_HEADLESS_ARGS:-"-no-window"}
-      # LOCAL_ANDROID_EMULATOR_AVD_HEADLESS_ARGS: ${LOCAL_ANDROID_EMULATOR_AVD_HEADLESS_ARGS:-""}
-      LOCAL_ANDROID_EMULATOR_DATA: ${LOCAL_ANDROID_EMULATOR_DATA:-${PWD}/tests/mobile_images}
-      LOCAL_ANDROID_EMULATOR_SCREENSHOT_PATH: ${LOCAL_ANDROID_EMULATOR_SCREENSHOT_PATH:-local/android/mobile-screenshot.png}
-
-      VEGITO_DOCKER_DEBIAN_DESKTOP_X_DISPLAY_MODE:
-      NVIDIA_DRIVER_CAPABILITIES:
-      NVIDIA_VISIBLE_DEVICES:
-      LOCAL_ANDROID_GPU_MODE:
-
-    privileged: true
-    volumes:
-      - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
-    working_dir: ${PWD}/mobile
-    group_add:
-      - render
-    networks:
-      dev:
-        aliases:
-          - application-mobile
+      LOCAL_ANDROID_EMULATOR_AVD_HEADLESS_ARGS:
+      LOCAL_ANDROID_EMULATOR_DATA:
+      LOCAL_ANDROID_EMULATOR_SCREENSHOT_PATH:
 
   example-application-tests:
     tty: true
@@ -59,10 +29,3 @@ services:
       LOCAL_WORKSPACE: ${PWD}
       LOCAL_ROBOTFRAMEWORK_TESTS_DIR: ${PWD}/tests
       STORAGE_EMULATOR_HOST: http://${FIREBASE_STORAGE_EMULATOR_HOST:-firebase-emulators:9199}
-    volumes:
-      - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
-    working_dir: ${PWD}/tests
-    networks:
-      dev:
-        aliases:
-          - application-tests

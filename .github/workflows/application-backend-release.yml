@@ -8,11 +8,6 @@ on:
         required: true
         type: string
 
-      project_docker_repository:
-        required: false
-        type: string
-        default: docker-repository-public
-
       functional_tests_dir:
         required: false
         type: string
@@ -46,11 +41,6 @@ on:
           dev: vegito-app-dev-github-actions-ci-artifacts-private
           staging: vegito-app-staging-github-actions-ci-artifacts-private
           prod: vegito-app-prod-github-actions-ci-artifacts-private
-
-      docker_registry_mode:
-        required: false
-        type: string
-        default: "gcr"
 
       environment:
         required: false
@@ -104,7 +94,6 @@ jobs:
       release_bucket_prefix: ${{ inputs.release_bucket_prefix }}
       android_release_keystore_path: ${{ inputs.android_release_keystore_path }}
       use_registry_cache: ${{ inputs.use_registry_cache }}
-      docker_registry_mode: ${{ inputs.docker_registry_mode }}
     secrets: inherit
 
   tests:
