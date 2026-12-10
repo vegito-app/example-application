@@ -7,19 +7,11 @@ services:
     environment:
       LOCAL_WORKSPACE: ${PWD}
       COMPOSE_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:-vegito-local}
-    devices:
-      - /dev/kvm
-    privileged: true
-    cap_add:
-      - SYS_ADMIN
-      - NET_ADMIN
     working_dir: ${PWD}
     volumes:
       - vscode-store:/vscode
       - ${PWD}:${PWD}:cached
       - /var/run/docker.sock:/var/run/docker.sock
-      - /dev:/dev
-      - /lib/modules:/lib/modules:ro
     command: |
       bash -c '
       make vegito-docker-sock

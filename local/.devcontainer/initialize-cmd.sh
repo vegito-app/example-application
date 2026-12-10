@@ -15,7 +15,7 @@ envrcFile=${WORKING_DIR}/.devcontainer/.envrc
 echo "Initializing .envrc file"
 if [ ! -f ${envrcFile} ] ; then
 # Note: This file is sourced by the devcontainer, do not put any commands that have side effects here.
-cat <<'EOF' > ${envrcFile}
+cat <<EOF > ${envrcFile}
 # Developer local settings keeper file.
 #
 # In case you want to regenerate the .env, .docker-compose-services.override.yml, etc.

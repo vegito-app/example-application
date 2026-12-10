@@ -6,7 +6,25 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /dev:/dev
       - /lib/modules:/lib/modules:ro
-
+    command: |
+      bash -c '
+      until docker info; do
+        echo "Waiting for Docker to be ready..."
+        sleep 1
+      done
+      if [ "$${CODESPACES}" = "true" ] ; then
+        echo "Detected '$${CODESPACE_NAME}' Codespaces environment."
+        make devcontainer-codespaces
+        make vegito-docker-buildx-setup-github-codespaces
+      elif [ "$${MAKE_DEV_ON_START}" = "true" ] ; then
+        make devcontainer
+      fi
+      if [ "$${MAKE_LOCAL_ROBOTFRAMEWORK_TESTS_RUN_ON_START}" = "true" ] ; then
+        make application-mobile-wait-for-boot
+        make functional-tests
+      fi
+      sleep infinity
+      '
   android-studio:
     volumes:
       - vscode-store:/vscode

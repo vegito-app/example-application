@@ -1,4 +1,4 @@
-export VEGITO_DOCKER_PUBLIC_IMAGES_VERSION ?= v0.0.30
+export VEGITO_DOCKER_PUBLIC_IMAGES_VERSION ?= v0.0.42
 
 # Google Cloud Registry (GCR) configuration
 GOOGLE_CLOUD_DOCKER_REGISTRY ?= $(GOOGLE_CLOUD_REGION)-docker.pkg.devs
@@ -200,7 +200,6 @@ ifeq ($(VEGITO_DOCKER_BUILDX_ARM_ENABLE_BUILDER),true)
 	  docker context use default && \
 	  docker buildx create \
 	    --name $(VEGITO_DOCKER_BUILDX_NAME) \
-		--buildkitd-config $(VEGITO_DOCKER_BUILDKITD_ARM64_CONFIG) \
 	    --driver docker-container \
 	    --use \
 	    --platform linux/amd64 \
@@ -209,6 +208,7 @@ ifeq ($(VEGITO_DOCKER_BUILDX_ARM_ENABLE_BUILDER),true)
 	@$(MAKE) vegito-docker-context-arm
 	@docker buildx inspect $(VEGITO_DOCKER_BUILDX_NAME) | grep $(VEGITO_DOCKER_BUILDX_ARM_BUILDER_NAME) >/dev/null 2>&1 || \
 	  docker buildx create \
+		--buildkitd-config $(VEGITO_DOCKER_BUILDKITD_ARM64_CONFIG) \
 	    --append \
 	    --name $(VEGITO_DOCKER_BUILDX_NAME) \
 	    --platform linux/arm64 \

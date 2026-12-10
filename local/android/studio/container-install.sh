@@ -52,6 +52,4 @@ rsync -av $ANDROID_STUDIO_CACHE ${local_container_cache}
 rm -rf $ANDROID_STUDIO_CACHE
 ln -sf ${local_container_cache}/.android $ANDROID_STUDIO_CACHE
 
-android_studio_dir=${LOCAL_ANDROID_STUDIO_DIR:-${PWD}}
-
 caches_refresh_success=true

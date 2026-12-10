@@ -28,8 +28,8 @@ ARG uid=1000
 ARG gid=1000
 
 # 👤 Rename non root user
-RUN usermod -l ${non_root_user} ${USER} \
-    && groupmod -n ${non_root_user} ${USER} \
+RUN usermod -l ${non_root_user} ${NON_ROOT_USER} \
+    && groupmod -n ${non_root_user} ${NON_ROOT_USER} \
     && \
     echo "${non_root_user}:${non_root_user}" | chpasswd && \
     adduser ${non_root_user} sudo && \
@@ -38,9 +38,9 @@ RUN usermod -l ${non_root_user} ${USER} \
 
 USER ${non_root_user}
 
-ENV USER=${non_root_user}
+ENV NON_ROOT_USER=${non_root_user}
 
-WORKDIR ${HOME}
+WORKDIR /home/debian
 
 USER ${non_root_user}
 COPY container-entrypoint.sh /usr/local/bin/clarinet-entrypoint.sh

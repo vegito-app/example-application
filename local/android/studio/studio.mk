@@ -1,4 +1,4 @@
-LOCAL_ANDROID_STUDIO_DIR ?= $(LOCAL_ANDROID_DIR)/studio
+export LOCAL_ANDROID_STUDIO_DIR ?= $(LOCAL_ANDROID_DIR)/studio
 
 local-android-studio-container-up: local-android-studio-container-rm
 	@$(LOCAL_ANDROID_STUDIO_DIR)/docker-compose-up.sh &

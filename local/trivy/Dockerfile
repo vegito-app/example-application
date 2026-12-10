@@ -17,23 +17,23 @@ ARG uid=1000
 ARG gid=1000
 
 # 👤 Rename non root user
-RUN usermod -l ${non_root_user} ${USER} \
-    && groupmod -n ${non_root_user} ${USER} \
+RUN usermod -l ${non_root_user} ${NON_ROOT_USER} \
+    && groupmod -n ${non_root_user} ${NON_ROOT_USER} \
     && \
     echo "${non_root_user}:${non_root_user}" | chpasswd && \
     adduser ${non_root_user} sudo && \
     echo "${non_root_user} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${non_root_user} && \
     chmod 0440 /etc/sudoers.d/${non_root_user}
 
-ENV USER=${non_root_user}
+ENV NON_ROOT_USER=${non_root_user}
 USER ${non_root_user}
-WORKDIR ${HOME}
+WORKDIR /home/debian
 
 
 USER ${non_root_user}
 
 ENV HOME=/home/debian
-WORKDIR ${HOME}
+WORKDIR /home/debian
 
 COPY container-install.sh /usr/local/bin/trivy-container-install.sh
 COPY entrypoint.sh /usr/local/bin/trivy-entrypoint.sh

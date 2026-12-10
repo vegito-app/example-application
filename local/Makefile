@@ -40,12 +40,13 @@ LOCAL_DOCKER_BUILDX_BAKE ?= \
   $(EXAMPLE_APPLICATION_DOCKER_BUILDX_BAKE_IMAGES:%=-f $(VEGITO_EXAMPLE_APPLICATION_DIR)/%/docker-bake.hcl)
 
 LOCAL_DOCKER_COMPOSE ?= docker compose \
-  -f $(CURDIR)/docker-compose.yml \
+  -f $(LOCAL_DIR)/docker-compose.yml \
+  -f $(LOCAL_ANDROID_DIR)/docker-compose.yml \
   -f $(VEGITO_EXAMPLE_APPLICATION_DIR)/docker-compose.yml \
-  -f $(CURDIR)/trivy/docker-compose.yml \
-  -f $(CURDIR)/.docker-compose-services-override.yml \
-  -f $(CURDIR)/.docker-compose-networks-override.yml \
-  -f $(CURDIR)/.docker-compose-hardware-override.yml
+  -f $(LOCAL_TRIVY_DIR)/docker-compose.yml \
+  -f $(LOCAL_DIR)/.docker-compose-services-override.yml \
+  -f $(LOCAL_DIR)/.docker-compose-networks-override.yml \
+  -f $(LOCAL_DIR)/.docker-compose-hardware-override.yml
 
 LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES ?= \
   studio
@@ -200,11 +201,7 @@ test-local: example-application-tests-robot-all
 	@echo "End-to-end tests completed successfully."
 .PHONY: test-local
 
-docker-tags-md-ci: 
-	@$(MAKE) \
-	  VEGITO_DOCKER_BUILDX_BUILD_GROUPS=$(LOCAL_RELEASE_IMAGES_GROUPS)-release \
-	  vegito-docker-build-tags-list-ci-md \
-    2>/dev/null
+docker-tags-md-ci: local-release-docker-build-tags-list-ci-md
 .PHONY: docker-tags-md-ci
 
 docker-login: vegito-docker-login

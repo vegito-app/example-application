@@ -1,12 +1,12 @@
+kvm-group: &kvm-group
+  group_add:
+    - ${KVM_GID}
+  devices:
+    - /dev/kvm:/dev/kvm
+
 services:
   android-studio:
-    group_add:
-      - ${KVM_GID}
-    devices:
-      - /dev/kvm:/dev/kvm
+    <<: *kvm-group
 
   example-application-mobile:
-    group_add:
-      - ${KVM_GID}
-    devices:
-      - /dev/kvm:/dev/kvm
+    <<: *kvm-group

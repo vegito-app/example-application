@@ -10,8 +10,8 @@ ARG uid=1000
 ARG gid=1000
 
 # 👤 Rename non root user
-RUN usermod -l ${non_root_user} ${USER} \
-    && groupmod -n ${non_root_user} ${USER} \
+RUN usermod -l ${non_root_user} ${NON_ROOT_USER} \
+    && groupmod -n ${non_root_user} ${NON_ROOT_USER} \
     && \
     echo "${non_root_user}:${non_root_user}" | chpasswd && \
     adduser ${non_root_user} sudo && \
@@ -29,7 +29,7 @@ RUN curl -O -L https://github.com/actions/runner/releases/download/v$RUNNER_VERS
     && ./bin/installdependencies.sh \
     && chown -R ${non_root_user}:${non_root_user} .
 
-ENV USER=${non_root_user}
+ENV NON_ROOT_USER=${non_root_user}
 
 ARG TARGETPLATFORM
 
@@ -40,16 +40,16 @@ RUN --mount=type=cache,id=local-gha-runner-${TARGETPLATFORM}-apt-cache,target=/v
 
 USER ${non_root_user}
 
-ENV USER=${non_root_user}
+ENV NON_ROOT_USER=${non_root_user}
 
 ENV HOME=/home/debian
 
-WORKDIR ${HOME}
+WORKDIR /home/debian
 
 ARG TARGETPLATFORM
 
-RUN --mount=type=cache,id=local-github-actions-${TARGETPLATFORM}-npm-cache,target=${HOME}/.npm,sharing=locked,uid=${uid},gid=${gid} \
-    --mount=type=cache,id=local-github-actions-${TARGETPLATFORM}-node-gyp,target=${HOME}/.cache/node-gyp,sharing=locked,uid=${uid},gid=${gid} \
+RUN --mount=type=cache,id=local-github-actions-${TARGETPLATFORM}-npm-cache,target=/home/debian/.npm,sharing=locked,uid=${uid},gid=${gid} \
+    --mount=type=cache,id=local-github-actions-${TARGETPLATFORM}-node-gyp,target=/home/debian/.cache/node-gyp,sharing=locked,uid=${uid},gid=${gid} \
     set -e ; \
     # 
     npm install -g \
