@@ -115,11 +115,24 @@ application-mobile-dump: example-application-mobile-dump
 	@echo "✅ Dumped mobile application successfully."
 .PHONY: application-mobile-dump
 
-docker-tags-md-ci: 
-	@echo "Generating Docker tags markdown for CI..."	
-	@$(MAKE) VEGITO_DOCKER_BUILDX_BUILD_GROUPS=vegito-example-application \
-	   vegito-docker-build-tags-list-ci-md 2>/dev/null \
-	| grep -v 'make\[1\]'
+VEGITO_DOCKER_BAKE_RELEASE_MD ?= docker-bake-release-md
+VEGITO_DOCKER_BAKE_GRAPHS_DIR ?= docker-graphs
+
+docker-tags-md-ci:
+	@set -eu; \
+	group=vegito-example-application-release; \
+	plan=$$(mktemp); \
+	trap 'rm -f -- "$$plan"' EXIT; \
+	$(LOCAL_DOCKER_BUILDX_BAKE) --print "$$group-ci" > "$$plan"; \
+	echo "### 🐳 Docker Release Image Tags (excluding latest):"; \
+	echo ""; \
+	if command -v "$(VEGITO_DOCKER_BAKE_RELEASE_MD)" >/dev/null 2>&1; then \
+		VERSION="$(VERSION)" "$(VEGITO_DOCKER_BAKE_RELEASE_MD)" \
+			"$$group" "$$plan" "$(VEGITO_DOCKER_BAKE_GRAPHS_DIR)"; \
+	else \
+		echo "Warning: docker-bake-release-md unavailable; generating tags only" >&2; \
+		jq -r '[.target[] | .tags[]? | select(test("(:|-)latest$$") | not)] | unique[] | "- " + .' "$$plan"; \
+	fi
 .PHONY: docker-tags-md-ci
 
 docker-login: vegito-docker-login
