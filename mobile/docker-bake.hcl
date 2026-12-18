@@ -51,24 +51,32 @@ variable "VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGE_REGISTRY_CACHE" {
   default = "${VEGITO_EXAMPLE_APPLICATION_CACHE_IMAGES_BASE}/mobile"
 }
 
+variable "VEGITO_ANDROID_VERSION" {
+  default = "v0.0.1"
+}
+
+variable "VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME" {
+  default = "${VEGITO_DOCKER_PUBLIC_REPOSITORY}/vegito-android"
+}
+
 variable "VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_BUILDER_IMAGE" {
   description = "Android Studio image to use for mobile application builds"
-  default     = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-${LOCAL_VERSION}"
+  default     = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:studio-${VEGITO_ANDROID_VERSION}"
 }
 
 variable "VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_BUILDER_IMAGE_LATEST" {
   description = "Android Studio image to use for mobile application builds"
-  default     = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest"
+  default     = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:studio-latest"
 }
 
 variable "VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_RUNNER_IMAGE" {
   description = "Android Studio image to use for mobile application builds"
-  default     = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-${LOCAL_VERSION}"
+  default     = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:appium-${VEGITO_ANDROID_VERSION}"
 }
 
 variable "VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_RUNNER_IMAGE_LATEST" {
   description = "Android Studio image to use for mobile application builds"
-  default     = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-latest"
+  default     = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:appium-latest"
 }
 
 variable "VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_PATH" {
