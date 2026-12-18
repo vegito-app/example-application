@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.13.0](https://github.com/vegito-app/example-application/compare/v1.12.12...v1.13.0) (2026-12-18)
+
+
+### Features
+
+* **release:** render Bake graphs for the application release group ([9f53eda](https://github.com/vegito-app/example-application/commit/9f53eda03110c195b6f960f01f54ebb99a618e97))
+
+
+### Bug Fixes
+
+* **ci:** align dev-latest Android jobs with local v1.45.0 ([736d26c](https://github.com/vegito-app/example-application/commit/736d26c17dcdd5d15ba1f3af76f19414dd3649b9))
+* **docker:** corriger les chemins d'accès dans les Dockerfiles pour assurer la cohérence ([e49a713](https://github.com/vegito-app/example-application/commit/e49a713fe947052d1b519fc8fa597164dbd50dfe))
+
 ### [1.12.12](https://github.com/vegito-app/example-application/compare/v1.12.11...v1.12.12) (2026-11-30)
 
 ### [1.12.11](https://github.com/vegito-app/example-application/compare/v1.12.10...v1.12.11) (2026-11-30)
