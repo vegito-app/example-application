@@ -1,9 +1,4 @@
 services:
-  dev:
-    # The nested Compose invocation needs the runner's original file path.
-    environment:
-      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:?Missing Google credentials path}
-
   example-application-backend:
     environment:
       GOOGLE_APPLICATION_CREDENTIALS: /run/gcloud/application_default_credentials.json
