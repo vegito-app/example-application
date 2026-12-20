@@ -24,6 +24,9 @@ if [ -z "${KVM_GID:-}" ] && [ -e /dev/kvm ]; then
 fi
 
 KVM_GID="${KVM_GID:-}"
+if [ -z "${VIDEO_GID:-}" ] && [ -c /dev/dri/card0 ]; then
+    VIDEO_GID="$(stat -c '%g' /dev/dri/card0)"
+fi
 
 # Ensure the current working directory exists.
 # Create default .env file with minimum required values to start.
@@ -43,7 +46,10 @@ VEGITO_PROJECT_USER=${VEGITO_PROJECT_USER:-${USER:-vegito-developer-id}}
 #------------------------------------------------------- 
 # The following resources are used for the local development environment:
 # 
-LOCAL_BUILDER_IMAGE=${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:builder-${LOCAL_VERSION:-latest}
+LOCAL_BUILDER_IMAGE=${LOCAL_BUILDER_IMAGE}
+LOCAL_ANDROID_STUDIO_IMAGE=${LOCAL_ANDROID_STUDIO_IMAGE}
+LOCAL_VERSION=${LOCAL_VERSION:-v1.45.1}
+LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME=${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}
 # 
 GOOGLE_CLOUD_PROJECT_ID=${DEV_GOOGLE_CLOUD_PROJECT_ID}
 DEV_GOOGLE_IDP_OAUTH_KEY_SECRET_ID=projects/${DEV_GOOGLE_CLOUD_PROJECT_ID}/secrets/google-idp-oauth-key/versions/latest
@@ -51,6 +57,7 @@ DEV_GOOGLE_IDP_OAUTH_CLIENT_ID_SECRET_ID=projects/${DEV_GOOGLE_CLOUD_PROJECT_ID}
 DEV_STRIPE_KEY_SECRET_SECRET_ID=projects/${DEV_GOOGLE_CLOUD_PROJECT_ID}/secrets/stripe-key/versions/latest
 # 
 KVM_GID=${KVM_GID}
+VIDEO_GID=${VIDEO_GID:-}
 # 
 FIREBASE_ADMINSDK_SERVICEACCOUNT_ID=projects/${GOOGLE_CLOUD_PROJECT_ID}/secrets/firebase-adminsdk-service-account-key/versions/latest
 FIREBASE_PROJECT_ID=${GOOGLE_CLOUD_PROJECT_ID}
@@ -105,8 +112,10 @@ services:
         sleep infinity
       '
 
+  trivy:
+    image: ${LOCAL_TRIVY_IMAGE_VERSION:-${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:trivy-${LOCAL_VERSION}}
   android-studio:
-    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest
+    image: ${LOCAL_ANDROID_STUDIO_IMAGE}
     environment:
       LOCAL_ANDROID_EMULATOR_DATA: ${PWD}/tests/mobile_images
       LOCAL_ANDROID_STUDIO_ON_START: ${LOCAL_ANDROID_STUDIO_ON_START:-false}
@@ -115,13 +124,13 @@ services:
     working_dir: ${PWD}/mobile
 
   clarinet-devnet:
-    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:clarinet-latest
+    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:clarinet-${LOCAL_VERSION}
     environment:
       LOCAL_CLARINET_CONTAINER_INSTALL: ${LOCAL_CLARINET_CONTAINER_INSTALL:-false}
       LOCAL_CLARINET_DEVNET_CONTAINER_CACHE: ${LOCAL_CLARINET_DEVNET_CONTAINER_CACHE:-${PWD}/.containers/clarinet-devnet}
 
   robotframework:
-    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:robotframework-latest
+    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:robotframework-${LOCAL_VERSION}
     working_dir: ${PWD}/tests
     environment:
       LOCAL_ROBOTFRAMEWORK_TESTS_DIR: ${PWD}/tests
@@ -129,10 +138,10 @@ services:
       LOCAL_ROBOTFRAMEWORK_CONTAINER_INSTALL: ${LOCAL_ROBOTFRAMEWORK_CONTAINER_INSTALL:-false}
   
   firebase-emulators:
-    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:firebase-emulators-latest
+    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:firebase-emulators-${LOCAL_VERSION}
   
   vault-dev:
-    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:vault-dev-latest
+    image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:vault-dev-${LOCAL_VERSION}
     working_dir: ${PWD}/example-application/
     command: |
       bash -c '
@@ -293,4 +302,4 @@ EOF
 # ------------------------------------------------------------
 
 localDir="${LOCAL_DIR:-${currentWorkingDir}/local}"
-"$localDir/hardware/select-profile.sh" "$localDir"
+"$localDir/dev/hardware/profile.sh" "$localDir"

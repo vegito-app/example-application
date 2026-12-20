@@ -82,11 +82,16 @@ RUN for svc in firestore database pubsub storage ui ; do \
     firebase --version && firebase setup:emulators:$svc ; \
     done
 
-COPY container-install.sh /usr/local/bin/firebase-emulators-install.sh
-COPY container-entrypoint.sh /usr/local/bin/firebase-emulators-entrypoint.sh
-COPY firebase-emulators-config-create-json.sh /usr/local/bin/firebase-emulators-config-create-json.sh
+ENV CHOKIDAR_USEPOLLING=true
 
+ENV FIREBASE_AUTH_EMULATOR_HOST=localhost:9099
+ENV PUBSUB_EMULATOR_HOST=localhost:8085
+ENV FIRESTORE_EMULATOR_HOST=localhost:8090
+
+COPY container/install.sh    /usr/local/bin/firebase-emulators-install.sh
+COPY container/forward-loopback-port.sh /usr/local/bin/forward-loopback-port.sh
+
+COPY container/entrypoint.sh /usr/local/bin/firebase-emulators-entrypoint.sh
 ENTRYPOINT [ "firebase-emulators-entrypoint.sh" ]
-
-COPY emulators-run.sh /usr/local/bin/firebase-emulators-run.sh
+COPY container/emulators-run.sh /usr/local/bin/firebase-emulators-run.sh
 CMD [ "firebase-emulators-run.sh" ]

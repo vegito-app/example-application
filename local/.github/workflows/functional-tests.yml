@@ -113,7 +113,10 @@ jobs:
         run: |
           set -euo pipefail
           (
-            make gcloud-config-set-project
+            : "${GOOGLE_CLOUD_PROJECT_ID:?Missing GOOGLE_CLOUD_PROJECT_ID}"
+
+            gcloud config set project "${GOOGLE_CLOUD_PROJECT_ID}"
+
             make docker-login
             make local-container-config-show
             make dev-ci

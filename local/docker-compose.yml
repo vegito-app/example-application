@@ -15,18 +15,9 @@ services:
       VEGITO_DOCKER_PUBLIC_REPOSITORY: ${VEGITO_DOCKER_PUBLIC_REPOSITORY:-docker.io/vegitoapp}
       VEGITO_DOCKERHUB_PAT:
       VEGITO_DOCKERHUB_USERNAME: 
-      # Empty LOCAL_DEV_CONTAINER_RUN to disable the dev container run command as we already
-      # have a shell open in the container.
       LOCAL_DEV_CONTAINER_RUN: "" 
     volumes:
       - ${PWD}:${PWD}:cached
-      - /var/run/docker.sock:/var/run/docker.sock
-    #   - /dev:/dev
-    #   - /lib/modules:/lib/modules:ro
-    # privileged: true
-    # cap_add:
-    #   - SYS_ADMIN
-    #   - NET_ADMIN
     healthcheck:
       test: [ "CMD", "docker", "info" ]
       interval: 30s
@@ -44,12 +35,8 @@ services:
       - .env
     environment:
       LOCAL_WORKSPACE: ${PWD}
-      FIREBASE_AUTH_EMULATOR_HOST: http://localhost:9099
-      FIREBASE_PUBSUB_EMULATOR_HOST: http://localhost:8085
-      FIRESTORE_EMULATOR_HOST: http://localhost:8090
       GOOGLE_APPLICATION_CREDENTIALS:
       LOCAL_FIREBASE_EMULATORS_SERVICES:
-      CHOKIDAR_USEPOLLING: "true"
       INFRA_ENV:
     volumes:
       - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
@@ -69,9 +56,6 @@ services:
       - /dev:/dev
       - /lib/modules:/lib/modules
       - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
-    # cap_add:
-    #   - NET_ADMIN
-    #   - SYS_ADMIN
     working_dir: ${PWD}
 
   vault-dev:
@@ -116,11 +100,7 @@ services:
   nestor:
     restart: unless-stopped
     tty: true
-    # privileged: true
     image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:nestor-latest
-    # cap_add:
-    #   - NET_ADMIN
-    #   - SYS_ADMIN
     environment:
       LOCAL_WORKSPACE: ${PWD}
       DOCKER_HOST: "unix:///run/user/1000/docker.sock"
@@ -132,12 +112,9 @@ services:
 
     extra_hosts:
       - "meet.vegito.app:10.5.5.7"
-    # dns:
-    #   - ${VEGITO_DNS_SERVER:-10.5.5.7}
     working_dir: ${PWD}
     volumes:
       - /dev:/dev
       - /lib/modules:/lib/modules
       - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
-      # Shared volumes for Ollama models and cache
       - ${AI_WORKSPACES:-/workspaces/ai}:/workspaces/ai:rw

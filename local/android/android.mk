@@ -1,6 +1,6 @@
 export LOCAL_ANDROID_DIR ?= $(CURDIR)
 
-LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-$(VERSION)
+LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:${VEGITO_ANDROID_TAG_PREFIX}emulator-$(VERSION)
 
 -include $(LOCAL_ANDROID_DIR)/appium/appium.mk
 -include $(LOCAL_ANDROID_DIR)/emulator/emulator.mk
@@ -8,9 +8,8 @@ LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAM
 
 LOCAL_ANDROID_DOCKER_BAKE_GROUPS ?= \
   runners \
-  builders \
-  services
-
+  builders
+  
 local-android-docker-images: 
 	@$(MAKE) -j $(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group)
 .PHONY: local-android-docker-images

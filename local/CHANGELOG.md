@@ -2,6 +2,83 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.45.1](https://github.com/vegito-app/local/compare/v1.45.0...v1.45.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **android:** preserve prefixed tags for manual subtree builds ([03702f9](https://github.com/vegito-app/local/commit/03702f93c463eca0a496c8517e8e8e47f21e153c))
+* **emulator:** mettre à jour le contexte du constructeur de l'émulateur Android avec la version dynamique ([32155e6](https://github.com/vegito-app/local/commit/32155e66747a46bb72f1a30ad489b616e767a3fb))
+
+## [1.45.0](https://github.com/vegito-app/local/compare/v1.44.0...v1.45.0) (2026-12-16)
+
+
+### Features
+
+* **ci:** publish Docker release documentation artifact ([8616109](https://github.com/vegito-app/local/commit/8616109947fea6f355d62f21b6ee571bdce99120))
+* **docker:** ajouter le fichier AGENTS.md et mettre à jour les cibles Docker dans le Makefile et docker.mk ([f693a17](https://github.com/vegito-app/local/commit/f693a1777051ebf23b6477896fd4ac4734106ffc))
+* **docker:** generate Bake dependency graphs in release documentation ([ccc0014](https://github.com/vegito-app/local/commit/ccc00147a05652abfb87eea1c573a0881a601f85))
+* **docker:** mettre à jour les cibles Docker et ajouter des fichiers de configuration pour Buildx ([e181fdd](https://github.com/vegito-app/local/commit/e181fdd29586e33f3b1dc7826bbf62e6d23b870a))
+* **dotenv.sh:** ajouter la configuration des services gcloud et des volumes associés ([9e8b6bd](https://github.com/vegito-app/local/commit/9e8b6bd6af9aff4870e44f8da2280ae01e9c1c1c))
+
+
+### Bug Fixes
+
+* **ci:** consolidate Docker documentation from artifact or GCS ([1d6f117](https://github.com/vegito-app/local/commit/1d6f1171cce6a089ef2a0eec3c8b9ad625aa627b))
+* **ci:** share Android signing paths across image build and Bake documentation ([bfeffef](https://github.com/vegito-app/local/commit/bfeffefb3b12c59bcc56c002088a80a47f33f3a8))
+* **dependencies:** mettre à jour les versions des dépendances dans go.mod ([0a8711a](https://github.com/vegito-app/local/commit/0a8711adc00e2290f86c21e4c225cd87a552703f))
+* **docker:** corriger la configuration DNS en supprimant le suffixe de masque de sous-réseau ([6e2ccea](https://github.com/vegito-app/local/commit/6e2ccea7a3530b6b37b600fd41f230d6d99886a9))
+* **docker:** mettre à jour la version des images Docker à v0.0.56 et ajuster les variables d'environnement pour la construction ([2f3d814](https://github.com/vegito-app/local/commit/2f3d814d450b43dddcc7b1c29afda3b0fc66c86a))
+* **docker:** mettre à jour les références de version des images Docker pour utiliser VEGITO_DOCKER_VERSION ([99ef2b8](https://github.com/vegito-app/local/commit/99ef2b8c741047d0e950eea556f64ede81ae2d54))
+* **trivy:** mettre à jour la version de Trivy à 0.77.0 et corriger une erreur de variable dans docker-compose ([3ec9d20](https://github.com/vegito-app/local/commit/3ec9d202268b9c1ef3a6cd7c720d8fc16b4e1b02))
+
+## [1.44.0](https://github.com/vegito-app/local/compare/v1.43.0...v1.44.0) (2026-12-12)
+
+
+### Features
+
+* **gcloud:** activer le compte de service local et ajouter les comptes de service pour le projet ([82d2ab4](https://github.com/vegito-app/local/commit/82d2ab4d6552f8e1111ec0caba6d1d39593204f3))
+
+
+### Bug Fixes
+
+* **docker-bake.hcl:** corriger les cibles des groupes local-dev et local-dev-ci ([5a4f0aa](https://github.com/vegito-app/local/commit/5a4f0aad7b667aa8da1493955fed00715e9421ee))
+* **iam.mk, compute.mk:** corriger des erreurs de syntaxe et simplifier les règles de gestion des comptes de service ([c07c2d5](https://github.com/vegito-app/local/commit/c07c2d5ba5b40050ddffefa9b62baac3e29eac8a))
+
+## [1.43.0](https://github.com/vegito-app/local/compare/v1.42.5...v1.43.0) (2026-12-11)
+
+
+### Features
+
+* **dev:** ajouter des scripts et fichiers de configuration pour l'environnement de développement ([8765308](https://github.com/vegito-app/local/commit/87653086b8925a2d844e11f31b42cc41967b0c78))
+* **docker:** ajouter des scripts et fichiers de configuration pour la gestion des profils Docker ([0b48f4e](https://github.com/vegito-app/local/commit/0b48f4ee4de8ddd9159321c04d6967a8a071ce39))
+* **firebase-emulators:** réorganiser et améliorer les scripts d'installation et d'entrée des émulateurs Firebase ([a2bfb1d](https://github.com/vegito-app/local/commit/a2bfb1d19fdfadb65af079f83d5d1b2b6f5e5d1f))
+
+
+### Bug Fixes
+
+* **build-images.yml:** désactiver l'option has_mobile par défaut et supprimer l'ancienne variable application_release_bucket_prefix ([374518b](https://github.com/vegito-app/local/commit/374518b83203720c2945a5c1efd7b3d03f7acd28))
+* **build-images:** supprimer le mode de registre Docker et utiliser la variable d'environnement pour les registres Docker ([4737b59](https://github.com/vegito-app/local/commit/4737b596d6399eaa25e08ef38f13a7f1fbf63fa0))
+* **container-scripts:** corriger la définition de LOCAL_ANDROID_STUDIO_DIR et ajuster les ports dans container-up.sh ([e0093e1](https://github.com/vegito-app/local/commit/e0093e1f8fcf4c8c5add6fbcf42ee466fbbb40b3))
+* **docker-compose:** commenter les options de privilège et de cap_add pour une meilleure sécurité ([4a45100](https://github.com/vegito-app/local/commit/4a45100cf97f604992c15a314e6e3ada05d6bd24))
+* **docker-compose:** mettre à jour les chemins des fichiers docker-compose et supprimer le service android-studio ([78a8870](https://github.com/vegito-app/local/commit/78a887006e7f630f334b201198ca2cd66efcb680))
+* **docker-compose:** supprimer les privilèges et les groupes inutiles pour android-studio et example-application ([a7b55e9](https://github.com/vegito-app/local/commit/a7b55e956345111de4fad3db384fd061e6996a44))
+* **docker.mk:** corriger la configuration de buildx pour l'architecture ARM ([e791cda](https://github.com/vegito-app/local/commit/e791cda2c0bee0e7be66fde6479178bdde8e82d3))
+* **docker.mk:** mettre à jour la version des images Docker publiques à v0.0.32 ([c6a6d7b](https://github.com/vegito-app/local/commit/c6a6d7b3df9caa34c637eca06ea2652de65ac7ed))
+* **docker.mk:** mettre à jour la version des images Docker publiques à v0.0.41 ([26777c2](https://github.com/vegito-app/local/commit/26777c2c0de3c32d4492d593253d1282b4850f62))
+* **docker.mk:** mettre à jour la version des images Docker publiques à v0.0.42 ([5238d43](https://github.com/vegito-app/local/commit/5238d4358e3ca40cbba85ea7486b620b1c4d7021))
+* **docker.mk:** mettre à jour la version des images Docker publiques à v0.0.43 ([9d8621b](https://github.com/vegito-app/local/commit/9d8621b9b392993cff5826c2fcc149646bac6f11))
+* **docker.mk:** mettre à jour la version des images Docker publiques à v0.0.44 ([f3d4d4a](https://github.com/vegito-app/local/commit/f3d4d4ad6ba980dfc378056d6fa3d6a166b8c46b))
+* **docker:** mettre à jour les chemins d'accès pour le répertoire utilisateur non root ([a205676](https://github.com/vegito-app/local/commit/a20567652dd91196bcc76b974d9791946e8e2fe0))
+* **docker:** refactor Dockerfile and docker-bake.hcl for improved caching and versioning ([c2d5eaf](https://github.com/vegito-app/local/commit/c2d5eafa6bada3bc51aef1259e33b8616fe484b8))
+* **docker:** renommer la variable d'utilisateur non root pour une meilleure cohérence ([16a15ee](https://github.com/vegito-app/local/commit/16a15eebc6e702f3788c4fb0e5eff2942b520375))
+* **dotenv.sh, kvm-gpu-nvidia.yml, kvm.yml:** ajouter la détection automatique des GID pour KVM, RENDER et VIDEO ([04d1924](https://github.com/vegito-app/local/commit/04d192495dca9d0dcb099db8bdd2e67600e8a03b))
+* **dotenv.sh:** corriger la syntaxe de la variable LOCAL_ANDROID_EMULATOR_DATA ([e71fe34](https://github.com/vegito-app/local/commit/e71fe34f1e1ff63ca0ef768a16cdaacc7ca5e4e1))
+* **gitignore, docker-compose, docker.mk:** nettoyer les fichiers .gitignore et docker-compose, supprimer des lignes inutiles dans docker.mk ([078dc18](https://github.com/vegito-app/local/commit/078dc185da37ddfaac2fc9b3cb3443e144007433))
+* **Makefile:** corriger le chemin du fichier docker-compose pour le service Android ([7b558a9](https://github.com/vegito-app/local/commit/7b558a9ecfb9caa43dd2b649724f267df58270e2))
+* **workflows:** ajouter la vérification de la variable GOOGLE_CLOUD_PROJECT_ID avant de configurer le projet GCP ([d52774a](https://github.com/vegito-app/local/commit/d52774a252db843912117e108d804cfd21d02ee4))
+* **workflows:** supprimer les références au dépôt Docker dans les fichiers de workflow ([ab3d732](https://github.com/vegito-app/local/commit/ab3d732176ec102bc37b361632f5ce1d9670580e))
+
 ### [1.42.5](https://github.com/vegito-app/local/compare/v1.42.4...v1.42.5) (2026-12-01)
 
 

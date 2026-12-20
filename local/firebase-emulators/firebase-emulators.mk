@@ -36,9 +36,13 @@ local-firebase-emulators-init: local-firebase-emulators-data
 	@$(FIREBASE_EMULATORS) init emulators 
 .PHONY: local-firebase-emulators-init
 
-FIREBASE_EMULATORS_SERVICES_LIST := $(shell echo $(FIREBASE_EMULATORS_SERVICES) | sed "s/,/ /g")
+comma := ,
 
-LOCAL_FIREBASE_EMULATORS_DATA_DIRECTORIES = $(FIREBASE_EMULATORS_SERVICES_LIST:%=$(LOCAL_FIREBASE_EMULATORS_DATA)/%_export)
+LOCAL_FIREBASE_EMULATORS_SERVICES_LIST := \
+    $(subst $(comma), ,$(LOCAL_FIREBASE_EMULATORS_SERVICES))
+
+LOCAL_FIREBASE_EMULATORS_DATA_DIRECTORIES = \
+    $(LOCAL_FIREBASE_EMULATORS_SERVICES_LIST:%=$(LOCAL_FIREBASE_EMULATORS_DATA)/%_export)
 
 local-firebase-emulators-data: $(LOCAL_FIREBASE_EMULATORS_DATA_DIRECTORIES)
 .PHONY: local-firebase-emulators-data
@@ -57,7 +61,7 @@ local-firebase-emulators-functions-serve:
 LOCAL_FIREBASE_EMULATORS_CONFIG ?= $(LOCAL_FIREBASE_EMULATORS_DIR)/firebase.json
 
 local-firebase-emulators-start: local-firebase-emulators-install
-	@echo "🚀 Starting Firebase emulators with services: $(FIREBASE_EMULATORS_SERVICES)"
+	@echo "🚀 Starting Firebase emulators with services: $(LOCAL_FIREBASE_EMULATORS_SERVICES)"
 	@$(FIREBASE_EMULATORS) emulators:start \
 	  --config=$(LOCAL_FIREBASE_EMULATORS_CONFIG) \
 	  --project=$(GOOGLE_CLOUD_PROJECT_ID) \

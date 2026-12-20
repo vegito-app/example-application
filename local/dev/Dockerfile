@@ -43,8 +43,9 @@ RUN --mount=type=cache,id=vegito-app-${TARGETPLATFORM}-${debian_version}-go-pkg,
     ./example-application/backend/... \
     ./proxy/...
 
-COPY dev-container-entrypoint.sh /usr/local/bin/local-builder-entrypoint.sh
-COPY dev-container-start.sh /usr/local/bin/local-builder-start.sh
+COPY dev/container-entrypoint.sh /usr/local/bin/local-dev-entrypoint.sh
+COPY dev/container-start.sh /usr/local/bin/local-dev-start.sh
+COPY dev/container-install.sh /usr/local/bin/local-dev-container-install.sh
 
-ENTRYPOINT ["tini","--","local-builder-entrypoint.sh"]
-CMD  ["local-builder-start.sh"]
+ENTRYPOINT ["tini","--","local-dev-entrypoint.sh"]
+CMD  ["local-dev-start.sh"]
