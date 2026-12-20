@@ -7,13 +7,11 @@ export VEGITO_EXAMPLE_APPLICATION_DIR ?= $(CURDIR)
 
 VEGITO_EXAMPLE_APPLICATION_DOTENV_FILE ?= $(VEGITO_EXAMPLE_APPLICATION_DIR)/.env
 
-example-application-dotenv: $(VEGITO_EXAMPLE_APPLICATION_DOTENV_FILE)
 .PHONY: example-application-dotenv
-
-$(VEGITO_EXAMPLE_APPLICATION_DOTENV_FILE):
+example-application-dotenv $(VEGITO_EXAMPLE_APPLICATION_DOTENV_FILE):
 	@echo "📝 Generating .env file for local development..."
 	@$(VEGITO_EXAMPLE_APPLICATION_DIR)/dotenv.sh
-	@echo ".env file generated at $@"
+	@echo ".env and Compose overrides are ready."
 
 EXAMPLE_APPLICATION_DOCKER_BUILDX_BAKE_IMAGES_GROUPS ?= \
   builders \
