@@ -1,13 +1,16 @@
-x-kvm-render-groups-gpu-nvidia: &kvm-gpu-nvidia
+x-kvm-gpu-nvidia: &kvm-gpu-nvidia
   runtime: nvidia
   shm_size: 8gb
+
   environment:
     NVIDIA_VISIBLE_DEVICES: all
     NVIDIA_DRIVER_CAPABILITIES: all
 
   group_add:
-    - render
-    - ${KVM_GID}
+    - "${KVM_GID:?Missing KVM_GID}"
+    # - "${RENDER_GID:?Missing RENDER_GID}"
+    - "${VIDEO_GID:?Missing VIDEO_GID}"
+
   devices:
     - nvidia.com/gpu=all
     - /dev/dri/renderD128:/dev/dri/renderD128
@@ -17,7 +20,9 @@ x-kvm-render-groups-gpu-nvidia: &kvm-gpu-nvidia
 services:
   android-studio:
     <<: *kvm-gpu-nvidia
+
   example-application-mobile:
     <<: *kvm-gpu-nvidia
+
   nestor:
     <<: *kvm-gpu-nvidia

@@ -54,9 +54,13 @@ group "local-github-actions-runner-ci" {
   ]
 }
 
+variable "LOCAL_GITHUB_ACTIONS_RUNNER_DOCKER_DEBIAN_PROJECT_CONTEXT" {
+  default = "docker-image://${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:trixie-debian-project-docker-terraform-${VEGITO_DOCKER_VERSION}"
+}
+
 target "local-github-actions-runner-base" {
   contexts = {
-    debian = VEGITO_DOCKER_DEBIAN_PROJECT_CONTEXT
+    debian = LOCAL_GITHUB_ACTIONS_RUNNER_DOCKER_DEBIAN_PROJECT_CONTEXT
   }
   args = {
     github_runner_version = GITHUB_ACTION_RUNNER_VERSION

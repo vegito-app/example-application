@@ -8,11 +8,13 @@ export VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE ?= $(VEGITO_EXAMPLE_APPLICA
 
 export VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGE_VERSION       ?= $(VEGITO_EXAMPLE_APPLICATION_MOBILE_IMAGES_BASE)-$(VERSION)
 
+export VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_RUNNER_IMAGE ?= $(LOCAL_ANDROID_APPIUM_IMAGE)
+export VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_BUILDER_IMAGE ?= $(LOCAL_ANDROID_STUDIO_IMAGE)
+
 example-application-mobile-container-up: example-application-mobile-container-rm
 	@echo "Starting mobile application container..."
 	@$(VEGITO_EXAMPLE_APPLICATION_MOBILE_DIR)/container-up.sh
 .PHONY: example-application-mobile-container-up
-
 
 VEGITO_EXAMPLE_APPLICATION_MOBILE_FLUTTER ?= cd $(VEGITO_EXAMPLE_APPLICATION_MOBILE_DIR) && $(LOCAL_DOCKER_COMPOSE) exec \
  -e VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_ALIAS_NAME=$(VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_RELEASE_KEYSTORE_ALIAS_NAME) \
@@ -21,8 +23,10 @@ VEGITO_EXAMPLE_APPLICATION_MOBILE_FLUTTER ?= cd $(VEGITO_EXAMPLE_APPLICATION_MOB
   android-studio \
   flutter
 
+VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_PACKAGE_NAME ?= $(INFRA_ENV).vegito.app.android
+
 example-application-mobile-flutter-create:
-	@$(VEGITO_EXAMPLE_APPLICATION_MOBILE_FLUTTER) create . --org $(LOCAL_ANDROID_PACKAGE_NAME) --description "Vegito Android Application" --platforms android,ios --no-pub
+	@$(VEGITO_EXAMPLE_APPLICATION_MOBILE_FLUTTER) create . --org $(VEGITO_EXAMPLE_APPLICATION_MOBILE_ANDROID_PACKAGE_NAME) --description "Vegito Android Application" --platforms android,ios --no-pub
 	@echo "Flutter application created successfully"
 	@echo "Please run 'make example-application-mobile-flutter-pub-get' to install dependencies"
 	@echo "You can also run 'make example-application-mobile-flutter-analyze' to analyze the code"

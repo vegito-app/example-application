@@ -6,7 +6,7 @@
 set -euo pipefail
 
 currentWorkingDir=${1:-${PWD}}
-hardwareDir="${currentWorkingDir}/hardware"
+hardwareDir="${currentWorkingDir}/dev/hardware"
 
 # Set this file according to the local development environment. The file is gitignored due to the local nature of the configuration.
 # The file is created in the current working directory or the specified WORKING_DIR environment variable.
@@ -28,11 +28,12 @@ if [ "$hardwareProfile" = "auto" ]; then
         hasNvidia=true
     fi
 
-    if [ -e /dev/kvm ]; then
+    if [ -c /dev/kvm ]; then
         hasKvm=true
     fi
 
-    if [ -e /dev/dri ]; then
+    if [ -c /dev/dri/renderD128 ] &&
+    [ -c /dev/dri/card0 ]; then
         hasDri=true
     fi
 
@@ -74,8 +75,8 @@ fi
 
 # Create or update the relative symbolic link.
 ln -sfn \
-    "hardware/${hardwareProfile}.yml" \
+    "dev/hardware/${hardwareProfile}.yml" \
     "$hardwareOverride"
 
 echo "🔗 Hardware override:"
-echo "   ${hardwareOverride} -> hardware/${hardwareProfile}.yml"
+echo "   ${hardwareOverride} -> dev/hardware/${hardwareProfile}.yml"

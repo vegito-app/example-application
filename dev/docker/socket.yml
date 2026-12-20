@@ -1,0 +1,6 @@
+services:
+  dev:
+    volumes:
+      - ${VEGITO_DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID:?Missing DOCKER_GID}"

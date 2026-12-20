@@ -102,6 +102,13 @@ jobs:
           echo "# 🚀 Release ${VERSION}" > RELEASE_BODY.md
           echo "" >> RELEASE_BODY.md
 
+      - name: Download Docker release documentation
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: docker-release-documentation-${{ inputs.environment }}
+          path: release-artifacts
+
       - name: Append environment-specific information to changelog
         env:
           VERSION: ${{ env.VERSION }}
@@ -114,8 +121,10 @@ jobs:
           echo "## 📦 Build Artifacts (Vegito)" >> RELEASE_BODY.md
           echo "" >> RELEASE_BODY.md
 
-          # Skip environment if no metadata exists
-          if ! gcloud storage ls "gs://${BUCKET}/${PREFIX}/${VERSION}/build-metadata.json" >/dev/null 2>&1 \
+          # An artifact can exist even if uploading build metadata failed.
+          if [ ! -s release-artifacts/docker-tags.md ] \
+            && ! gcloud storage ls "gs://${BUCKET}/${PREFIX}/${VERSION}/docker-tags.md" >/dev/null 2>&1 \
+            && ! gcloud storage ls "gs://${BUCKET}/${PREFIX}/${VERSION}/build-metadata.json" >/dev/null 2>&1 \
             && ! gcloud storage ls "gs://${BUCKET}/${PREFIX}/${VERSION}/tests-metadata.json" >/dev/null 2>&1 \
             && ! gcloud storage ls "gs://${BUCKET}/${PREFIX}/${VERSION}/security-metadata.json" >/dev/null 2>&1; then
             echo "_No metadata found for this environment._" >> RELEASE_BODY.md
@@ -185,10 +194,21 @@ jobs:
             echo '```' >> RELEASE_BODY.md
           fi
 
-          if [ -n "$docker_tags_url" ]; then
-            echo "" >> RELEASE_BODY.md
-            echo "**Docker images published:**" >> RELEASE_BODY.md
-            curl -s "$docker_tags_url" >> RELEASE_BODY.md || true
+          # Prefer the artifact from this run; fall back to authenticated GCS.
+          if [ -s release-artifacts/docker-tags.md ]; then
+            printf '\n' >> RELEASE_BODY.md
+            cat release-artifacts/docker-tags.md >> RELEASE_BODY.md
+            printf '\n' >> RELEASE_BODY.md
+          elif gcloud storage cp \
+              "gs://${BUCKET}/${PREFIX}/${VERSION}/docker-tags.md" \
+              docker-release-tags.md; then
+            printf '\n' >> RELEASE_BODY.md
+            cat docker-release-tags.md >> RELEASE_BODY.md
+            printf '\n' >> RELEASE_BODY.md
+          elif [ -n "$docker_tags_url" ]; then
+            printf '\n- [Docker images published](%s)\n\n' \
+              "$docker_tags_url" >> RELEASE_BODY.md
+            echo "::warning::failed to retrieve docker-tags.md"
           fi
 
           if [ -n "$robot_report" ]; then

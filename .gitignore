@@ -22,5 +22,7 @@ gitleaks-report.json
 *-screenshot.png
 *trivy*report.html
 *.make-logs
-
+build-metadata.json
 firebase-export-*
+docker-tags.md
+/docker-graphs/

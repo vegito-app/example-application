@@ -1,4 +1,4 @@
-kvm-group: &kvm-group
+x-kvm-group: &kvm-group
   group_add:
     - ${KVM_GID}
   devices:

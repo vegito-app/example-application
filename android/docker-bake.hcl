@@ -1,8 +1,16 @@
+variable "VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME" {
+  default = "${VEGITO_DOCKER_PUBLIC_REPOSITORY}/vegito-docker"
+}
+
+variable "VEGITO_ANDROID_TAG_PREFIX" {
+  default = "android-"
+}
+
 variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
+  default = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:${VEGITO_ANDROID_TAG_PREFIX}emulator-${VERSION}"
 }
 variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
+  default = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:${VEGITO_ANDROID_TAG_PREFIX}emulator-latest"
 }
 
 variable "LOCAL_ANDROID_DIR" {

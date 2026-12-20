@@ -16,13 +16,32 @@ DEV_GOOGLE_CLOUD_PROJECT_ID=${DEV_GOOGLE_CLOUD_PROJECT_ID:-moov-dev-439608}
 GOOGLE_CLOUD_PROJECT_ID=${GOOGLE_CLOUD_PROJECT_ID:-${DEV_GOOGLE_CLOUD_PROJECT_ID}}
 
 currentWorkingDir=${WORKING_DIR:-${PWD}}
+dockerSocket="${VEGITO_DOCKER_SOCKET:-/var/run/docker.sock}"
 
-# Autodetect KVM GID
-if [ -z "${KVM_GID:-}" ] && [ -e /dev/kvm ]; then
+# Docker
+if [ -z "${DOCKER_GID:-}" ] && [ -S "${dockerSocket}" ]; then
+    DOCKER_GID="$(stat -c '%g' "${dockerSocket}")"
+fi
+
+# KVM
+if [ -z "${KVM_GID:-}" ] && [ -c /dev/kvm ]; then
     KVM_GID="$(stat -c '%g' /dev/kvm)"
 fi
 
+# Render
+if [ -z "${RENDER_GID:-}" ] && [ -c /dev/dri/renderD128 ]; then
+    RENDER_GID="$(stat -c '%g' /dev/dri/renderD128)"
+fi
+
+# Video
+if [ -z "${VIDEO_GID:-}" ] && [ -c /dev/dri/card0 ]; then
+    VIDEO_GID="$(stat -c '%g' /dev/dri/card0)"
+fi
+
+DOCKER_GID="${DOCKER_GID:-}"
 KVM_GID="${KVM_GID:-}"
+RENDER_GID="${RENDER_GID:-}"
+VIDEO_GID="${VIDEO_GID:-}"
 
 # Ensure the current working directory exists.
 # Create default .env file with minimum required values to start.
@@ -53,7 +72,16 @@ DEV_GOOGLE_IDP_OAUTH_KEY_SECRET_ID=projects/${DEV_GOOGLE_CLOUD_PROJECT_ID}/secre
 DEV_GOOGLE_IDP_OAUTH_CLIENT_ID_SECRET_ID=projects/${DEV_GOOGLE_CLOUD_PROJECT_ID}/secrets/google-idp-oauth-client-id/versions/latest
 DEV_STRIPE_KEY_SECRET_SECRET_ID=projects/${DEV_GOOGLE_CLOUD_PROJECT_ID}/secrets/stripe-key/versions/latest
 # 
+VEGITO_DOCKER_SOCKET=${dockerSocket}
+#
+DOCKER_GID=${DOCKER_GID}
 KVM_GID=${KVM_GID}
+RENDER_GID=${RENDER_GID}
+VIDEO_GID=${VIDEO_GID}
+#
+VEGITO_DOCKER_HARDWARE_PROFILE=${VEGITO_DOCKER_HARDWARE_PROFILE:-auto}
+VEGITO_DOCKER_SOCKET_PROFILE=${VEGITO_DOCKER_SOCKET_PROFILE:-auto}
+#
 VEGITO_DOCKER_DEBIAN_DESKTOP_X_DISPLAY_MODE=${VEGITO_DOCKER_DEBIAN_DESKTOP_X_DISPLAY_MODE:-auto}
 #
 FIREBASE_ADMINSDK_SERVICEACCOUNT_ID=projects/${GOOGLE_CLOUD_PROJECT_ID}/secrets/firebase-adminsdk-service-account-key/versions/latest
@@ -114,20 +142,25 @@ services:
       - ${LOCAL_WORKSPACE:-${PWD}}:${PWD}:cached
 
   android-studio:
-    cap_add:
-      - SYS_NICE
     tty: true
     env_file:
       - .env
     image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest
     environment:
-      LOCAL_WORKSPACE_DIR: ${LOCAL_WORKSPACE_DIR:-${PWD}}
+      DISPLAY_RESOLUTION:
+      DISPLAY:
       LOCAL_ANDROID_CONTAINER_EXEC: ""
       LOCAL_ANDROID_DEBUG_APK_PATH: mobile/build/app/outputs/flutter-apk/app-debug.apk
+      LOCAL_ANDROID_EMULATOR_AVD_HEADLESS_ARGS:
+      LOCAL_ANDROID_EMULATOR_AVD_NAME:
       LOCAL_ANDROID_EMULATOR_AVD_ON_START: true
-      LOCAL_ANDROID_EMULATOR_DATA=${PWD}/.${PWD}/example-application/tests/mobile_images
+      LOCAL_ANDROID_EMULATOR_DATA: ${PWD}/.${PWD}/example-application/tests/mobile_images
+      LOCAL_ANDROID_PACKAGE_NAME: ${LOCAL_ANDROID_PACKAGE_NAME:-dev.vegito.app.android}
       LOCAL_ANDROID_STUDIO_CONTAINER_CACHE: ${PWD}/.containers/android-studio
-      # LOCAL_ANDROID_STUDIO_CONTAINER_INSTALL: false
+      LOCAL_ANDROID_STUDIO_CONTAINER_INSTALL:
+      LOCAL_ANDROID_STUDIO_ON_START:
+      LOCAL_WORKSPACE_DIR: ${LOCAL_WORKSPACE_DIR:-${PWD}}
+      XPRA_ARGS:
     volumes:
       - ${LOCAL_WORKSPACE_DIR:-${PWD}}:${PWD}:cached
     working_dir: ${PWD}/example-application/mobile
@@ -161,6 +194,31 @@ services:
 
   nestor:
     image: ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:nestor-latest
+EOF
+
+dockerGcloudName=${VEGITO_LOCAL_DOCKER_GCLOUD_NAME:-dev}
+dockerComposeGcloudsOverride=${WORKING_DIR:-${PWD}}/.docker-compose-gcloud-override.yml
+[ -f $dockerComposeGcloudsOverride ] || cat <<EOF > $dockerComposeGcloudsOverride
+x-gcloud-adc-environment: &gcloud-adc-environment
+  GOOGLE_APPLICATION_CREDENTIALS: /run/gcloud/application_default_credentials.json
+
+x-gcloud-adc: &gcloud-adc
+  environment:
+    <<: *gcloud-adc-environment
+  volumes:
+    - gcloud-adc:/run/gcloud:ro
+
+services:
+  dev:
+    <<: *gcloud-adc
+  example-application-backend:
+    <<: *gcloud-adc
+
+  firebase-emulators:
+    <<: *gcloud-adc
+
+volumes:
+  gcloud-adc:
 EOF
 
 dockerNetworkName=${VEGITO_LOCAL_DOCKER_NETWORK_NAME:-dev}
@@ -298,8 +356,4 @@ services:
       - "2976"
 EOF
 
-# ------------------------------------------------------------
-# Hardware profile selection
-# ------------------------------------------------------------
-
-./hardware/select-profile.sh
+./dev/profile.sh
