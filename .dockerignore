@@ -5,3 +5,4 @@
 **/.containers
 **/.docker-buildx-cache
 **/.DS_Store
+**/gha-creds-*.json

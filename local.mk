@@ -69,7 +69,8 @@ export LOCAL_DOCKER_COMPOSE ?= docker compose \
     -f $(CURDIR)/.docker-compose-services-override.yml \
     -f $(CURDIR)/.docker-compose-networks-override.yml \
     -f $(LOCAL_DIR)/.docker-compose-hardware-override.yml \
-    -f $(LOCAL_DIR)/.docker-compose-docker-override.yml
+    -f $(LOCAL_DIR)/.docker-compose-docker-override.yml \
+    $(if $(GOOGLE_APPLICATION_CREDENTIALS),-f $(CURDIR)/docker-compose-gcloud.yml)
 
 LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES = \
   studio
