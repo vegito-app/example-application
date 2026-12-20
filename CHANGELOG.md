@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.13.0](https://github.com/vegito-app/example-application/compare/v1.12.12...v1.13.0) (2026-12-20)
+
+
+### Features
+
+* **release:** render Bake graphs for the application release group ([9f53eda](https://github.com/vegito-app/example-application/commit/9f53eda03110c195b6f960f01f54ebb99a618e97))
+
+
+### Bug Fixes
+
+* **ci:** align dev-latest Android jobs with local v1.45.0 ([736d26c](https://github.com/vegito-app/example-application/commit/736d26c17dcdd5d15ba1f3af76f19414dd3649b9))
+* **ci:** include the selected Docker override in Compose commands ([30023e1](https://github.com/vegito-app/example-application/commit/30023e19bc5ddf4e2463000fbabf531fddd81696))
+* **ci:** resolve hardware profiles from the standalone application root ([f23aa77](https://github.com/vegito-app/example-application/commit/f23aa7724c107b291e5a9fd8d1cd7f98b4a13967))
+* **devcontainer:** load the same Docker profile as Make ([7c97d79](https://github.com/vegito-app/example-application/commit/7c97d79aee3052aee2c8f2fb38ffb123c8d7987d))
+* **dev:** select both local profiles and populate missing Docker socket settings ([2cc4ba1](https://github.com/vegito-app/example-application/commit/2cc4ba1144e7c614d49d88cd6e951957f25d7ccb))
+* **docker:** corriger les chemins d'accès dans les Dockerfiles pour assurer la cohérence ([e49a713](https://github.com/vegito-app/example-application/commit/e49a713fe947052d1b519fc8fa597164dbd50dfe))
+* **make:** resolve the bundled hardware profiles through LOCAL_DIR ([43b1c3b](https://github.com/vegito-app/example-application/commit/43b1c3b7154e49d44c521c670108caf808738eba))
+* mettre à jour la version des images Docker publiques à v0.0.60 ([b34613a](https://github.com/vegito-app/example-application/commit/b34613a0f5b80e356d0aa4aae14f050505a2474d))
+* mettre à jour les versions des workflows et des images de développement à v1.45.1 ([07dbd61](https://github.com/vegito-app/example-application/commit/07dbd610ff009203cbce0ef2e34518e2883b8c24))
+* **mobile:** version Android Studio and Appium independently of local ([63723b3](https://github.com/vegito-app/example-application/commit/63723b37897433753c30d11788b74212a51a3171))
+* **security:** upgrade golang.org/x/net to v0.64.0 for the backend ([02ba034](https://github.com/vegito-app/example-application/commit/02ba03455e2d172bb1b8ba4533907aeb3cdd8db2))
+
 ### [1.12.12](https://github.com/vegito-app/example-application/compare/v1.12.11...v1.12.12) (2026-11-30)
 
 ### [1.12.11](https://github.com/vegito-app/example-application/compare/v1.12.10...v1.12.11) (2026-11-30)
