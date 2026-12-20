@@ -298,8 +298,22 @@ EOF
 
 
 # ------------------------------------------------------------
-# Hardware profile selection
+# Hardware and Docker profile selection
 # ------------------------------------------------------------
 
 localDir="${LOCAL_DIR:-${currentWorkingDir}/local}"
-"$localDir/dev/hardware/profile.sh" "$localDir"
+"$localDir/dev/profile.sh" "$localDir"
+
+# Keep existing .env files usable when switching to the socket profile.
+if [ "$(readlink "$localDir/.docker-compose-docker-override.yml")" = "dev/docker/socket.yml" ]; then
+    dockerSocket="${VEGITO_DOCKER_SOCKET:-/var/run/docker.sock}"
+    if ! grep -Eq '^[[:space:]]*(export[[:space:]]+)?VEGITO_DOCKER_SOCKET[[:space:]]*=' "$localDotenvFile"; then
+        printf '\nVEGITO_DOCKER_SOCKET=%s\n' "$dockerSocket" >> "$localDotenvFile"
+    fi
+    if ! grep -Eq '^[[:space:]]*(export[[:space:]]+)?DOCKER_GID[[:space:]]*=' "$localDotenvFile"; then
+        if [ -z "${DOCKER_GID:-}" ]; then
+            DOCKER_GID="$(stat -Lc '%g' "$dockerSocket" 2>/dev/null || stat -Lf '%g' "$dockerSocket")"
+        fi
+        printf '\nDOCKER_GID=%s\n' "$DOCKER_GID" >> "$localDotenvFile"
+    fi
+fi
