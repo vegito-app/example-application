@@ -292,4 +292,5 @@ EOF
 # Hardware profile selection
 # ------------------------------------------------------------
 
-./local/hardware/select-profile.sh "$currentWorkingDir"
+localDir="${LOCAL_DIR:-${currentWorkingDir}/local}"
+"$localDir/hardware/select-profile.sh" "$localDir"

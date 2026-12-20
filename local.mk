@@ -34,7 +34,6 @@ export VEGITO_EXAMPLE_APPLICATION_MOBILE_APK_RUNNER_IMAGE ?= $(LOCAL_ANDROID_APP
 LOCAL_ROBOTFRAMEWORK_IMAGE_VERSION ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):robotframework-$(LOCAL_VERSION)
 LOCAL_TRIVY_IMAGE_VERSION          ?= $(LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME):trivy-$(LOCAL_VERSION)
 
-LOCAL_DIR ?= $(CURDIR)/local
 
 LOCAL_GO_MODULES ?= \
 	$(LOCAL_FIREBASE_EMULATORS_AUTH_FUNCTIONS_DIR) \
@@ -69,7 +68,7 @@ export LOCAL_DOCKER_COMPOSE ?= docker compose \
     -f $(LOCAL_DIR)/trivy/docker-compose.yml \
     -f $(CURDIR)/.docker-compose-services-override.yml \
     -f $(CURDIR)/.docker-compose-networks-override.yml \
-    -f $(CURDIR)/.docker-compose-hardware-override.yml
+    -f $(LOCAL_DIR)/.docker-compose-hardware-override.yml
 
 LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES = \
   studio

@@ -1,3 +1,4 @@
+export LOCAL_DIR ?= $(CURDIR)/local
 VEGITO_PROJECT_NAME := example-application
 GIT_HEAD_VERSION := $(shell git describe --tags --abbrev=7 --match "v*" 2>/dev/null)
 
