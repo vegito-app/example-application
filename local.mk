@@ -68,7 +68,8 @@ export LOCAL_DOCKER_COMPOSE ?= docker compose \
     -f $(LOCAL_DIR)/trivy/docker-compose.yml \
     -f $(CURDIR)/.docker-compose-services-override.yml \
     -f $(CURDIR)/.docker-compose-networks-override.yml \
-    -f $(LOCAL_DIR)/.docker-compose-hardware-override.yml
+    -f $(LOCAL_DIR)/.docker-compose-hardware-override.yml \
+    -f $(LOCAL_DIR)/.docker-compose-docker-override.yml
 
 LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES = \
   studio
