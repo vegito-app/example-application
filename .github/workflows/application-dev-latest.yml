@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Build and Push Images
-    uses: vegito-app/local/.github/workflows/build-images.yml@v1.45.0
+    uses: vegito-app/local/.github/workflows/build-images.yml@v1.45.1
     strategy:
       matrix:
         environment: [dev]
@@ -28,7 +28,7 @@ jobs:
     needs:
       - build
     name: Upload Android artifacts
-    uses: vegito-app/local/.github/workflows/upload-android-artifacts.yml@v1.45.0
+    uses: vegito-app/local/.github/workflows/upload-android-artifacts.yml@v1.45.1
     strategy:
       matrix:
         environment: [dev]
@@ -43,7 +43,7 @@ jobs:
     needs:
       - build
     name: Run Tests
-    uses: vegito-app/local/.github/workflows/functional-tests.yml@v1.45.0
+    uses: vegito-app/local/.github/workflows/functional-tests.yml@v1.45.1
     strategy:
       matrix:
         environment: [dev]

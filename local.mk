@@ -21,7 +21,7 @@ git-subtree-local-push:
 .PHONY: git-subtree-local-push
 # ------------------------------------------
 # Version of the vegito-app/local development environment images to use:
-export LOCAL_VERSION ?= v1.45.0
+export LOCAL_VERSION ?= v1.45.1
 
 # Android is released independently of the local test tools.
 export VEGITO_ANDROID_VERSION ?= v0.0.1
